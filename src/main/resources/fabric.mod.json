@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "kontsthetics",
+	"version": "${version}",
+	"name": "Konsthetics",
+	"description": "Content mod for Katsthetics; adds most if not all unique items.",
+	"authors": [
+		"RoKat6 (Lead)",
+		"IvoryMoth (Basically all the Coding)",
+		"WhoSayssus (Art)"
+	],
+	"contact": {
+		"sources": "https://github.com/foxracoon/Kontsthetics"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/kontsthetics/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"ivory.kontsthetics.Kontsthetics"
+		],
+		"client": [
+			"ivory.kontsthetics.client.KontstheticsClient"
+		]
+	},
+	"mixins": [
+		"kontsthetics.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"cardinal-components": [
+
+		]
+	}
+}

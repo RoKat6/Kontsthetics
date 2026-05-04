@@ -1,0 +1,22 @@
+{
+	"replace": "false",
+	"values": [
+		{
+			"id": "kontsthetics:engineer_pickaxe",
+			"required": false
+		},
+		{
+			"id": "kontsthetics:incomplete_engineer_pickaxe_1",
+			"required": false
+		},
+		{
+			"id": "kontsthetics:incomplete_engineer_pickaxe_2",
+			"required": false
+		},
+		{
+			"id": "kontsthetics:incomplete_engineer_pickaxe_3",
+			"required": false
+		}
+	]
+}
+	

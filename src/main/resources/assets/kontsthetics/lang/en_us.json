@@ -1,0 +1,14 @@
+{
+  "itemgroup.kontsthetics": "Konsthetics",
+
+  "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
+  "item.kontsthetics.engineers_music_disc": "Music Disc",
+  "item.kontsthetics.engineers_music_disc.desc": "The Engineer - Log #163",
+  "item.kontsthetics.incomplete_engineer_pickaxe_1": "Incomplete Pickaxe",
+  "item.kontsthetics.incomplete_engineer_pickaxe_2": "Incomplete Pickaxe",
+  "item.kontsthetics.incomplete_engineer_pickaxe_3": "Incomplete Pickaxe",
+  "item.kontsthetics.apparatus": "Apparatus",
+  "item.kontsthetics.command_core": "Command Core",
+
+  "block.kontsthetics.broken_command_block":  "Broken Command Block"
+}

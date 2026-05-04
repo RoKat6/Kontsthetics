@@ -1,0 +1,110 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": {
+        "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+    },
+    "loops": 1,
+    "results": [
+        {
+            "item": "kontsthetics:engineer_pickaxe"
+        }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                },
+                {
+                    "item": "kontsthetics:apparatus"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                },
+                {
+                    "item": "create:precision_mechanism"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                },
+                {
+                    "item": "create:powdered_obsidian"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                },
+                {
+                    "item": "create:sturdy_sheet"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                },
+                {
+                    "item": "create:brass_sheet"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+                }
+            ]
+        }
+    ],
+    "transitionalItem": {
+        "item": "kontsthetics:incomplete_engineer_pickaxe_3"
+    }
+}

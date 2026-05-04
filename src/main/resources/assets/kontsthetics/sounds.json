@@ -1,0 +1,16 @@
+{
+  "command_block_break": {
+    "subtitle": "kontsthetics.command_block_break",
+    "sounds": [
+      "kontsthetics:command_block_break"
+    ]
+  },
+  "engineers_disc": {
+    "sounds": [
+      {
+      "name": "kontsthetics:engineers_disc",
+      "stream": true
+      }
+    ]
+  }
+}

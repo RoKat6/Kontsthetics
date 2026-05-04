@@ -1,0 +1,62 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": {
+        "item": "minecraft:netherite_pickaxe"
+    },
+    "loops": 1,
+    "results": [
+        {
+            "item": "kontsthetics:incomplete_engineer_pickaxe_2"
+        }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+                },
+                {
+                    "item": "create:brass_ingot"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+                }
+            ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+                },
+                {
+                    "item": "minecraft:stick"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_engineer_pickaxe_2"
+                }
+            ]
+        }
+    ],
+    "transitionalItem": {
+        "item": "kontsthetics:incomplete_engineer_pickaxe_1"
+    }
+}
