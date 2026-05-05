@@ -1,5 +1,6 @@
 package ivory.kontsthetics;
 
+import ivory.kontsthetics.block.ModBlockEntities;
 import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.item.ModItemGroups;
 import ivory.kontsthetics.item.ModItems;
@@ -27,6 +28,7 @@ public class Kontsthetics implements ModInitializer {
 
 		ModSounds.registerSounds();
 
+		ModBlockEntities.init();
 
 
 		ModItemGroups.registerItemGroups();

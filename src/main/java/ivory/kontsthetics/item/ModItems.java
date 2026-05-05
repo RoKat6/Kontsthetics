@@ -12,6 +12,8 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Rarity;
 
 public class ModItems {
+
+    //region//Engineer's Pickaxe
     public static Item ENGINEER_PICKAXE = registerItem("engineer_pickaxe",
             new EngineersPickaxeItem(ToolMaterials.NETHERITE, 1,-2.5f,
                     new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.RARE)));
@@ -22,6 +24,10 @@ public class ModItems {
             new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
     public static Item INCOMPLETE_ENGINEER_PICKAXE_3 = registerItem("incomplete_engineer_pickaxe_3",
             new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
+
+    //endregion
+
+
 
     public static Item COMMAND_CORE = registerItem("command_core",
             new Item (new FabricItemSettings().fireproof().rarity(Rarity.EPIC)));
@@ -34,6 +40,12 @@ public class ModItems {
 
     public static Item APPARATUS = registerItem("apparatus",
             new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+
+    //region//Crafting Items
+        public static final Item BORDER_REMNANT = registerItem("border_remnant", new Item(new FabricItemSettings().maxCount(16)));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings()));
+        public static final Item ENGINEER_ALLOY = registerItem("command_fragment", new Item(new FabricItemSettings()));
+    //endregion
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, new Identifier(Kontsthetics.MOD_ID, name), item);

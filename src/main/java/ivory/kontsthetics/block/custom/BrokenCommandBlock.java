@@ -1,9 +1,13 @@
 package ivory.kontsthetics.block.custom;
 
 import ivory.kontsthetics.item.ModItems;
+import ivory.kontsthetics.item.custom.EngineersPickaxeItem;
 import ivory.kontsthetics.sound.ModSounds;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.BlockWithEntity;
+import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
@@ -15,8 +19,9 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
-public class BrokenCommandBlock extends Block {
+public class BrokenCommandBlock extends BlockWithEntity {
 
     public static final BooleanProperty USABLE = BooleanProperty.of("usable");
 
@@ -32,16 +37,32 @@ public class BrokenCommandBlock extends Block {
 
     @Override
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hitResult) {
-        if (!state.get(USABLE)) {
-            if (!world.isClient) {
+        ItemStack stack = player.getStackInHand(hand);
+
+        if (!world.isClient) {
+            if (!state.get(USABLE)) {
+
                 player.getInventory().insertStack(new ItemStack(ModItems.COMMAND_CORE));
-
                 world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1.0F, 1.0F);
-
                 world.setBlockState(pos, state.with(USABLE, true));
+                return ActionResult.SUCCESS;
+            }
+            if(state.get(USABLE)){
+                BlockEntity be = world.getBlockEntity(pos);
+                if (!(be instanceof BrokenCommandBlockBE blockEntity)) return ActionResult.PASS;
+                if(!(stack.getItem() instanceof EngineersPickaxeItem)) return ActionResult.PASS;
+
+                if (blockEntity.totalFragments > 0) {
+                    blockEntity.totalFragments--;
+
+                    ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP, 1);
+                    player.dropItem(drop, false);
+
+                    blockEntity.markDirty();
+                    return ActionResult.SUCCESS;
+                }
             }
 
-            return ActionResult.SUCCESS;
         }
 
         return ActionResult.PASS;
@@ -53,6 +74,16 @@ public class BrokenCommandBlock extends Block {
             world.playSound(null, pos, ModSounds.COMMAND_BLOCK_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
         super.onBreak(world, pos, state, player);
+    }
+
+    @Override
+    public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
+        return new BrokenCommandBlockBE(pos, state);
+    }
+
+    @Override
+    public BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
     }
 }
 
