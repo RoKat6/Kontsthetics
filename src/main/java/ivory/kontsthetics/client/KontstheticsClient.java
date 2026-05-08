@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
 import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.client.keybind.ModKeybinds;
+import ivory.kontsthetics.client.renderer.ChainRenderer;
 import ivory.kontsthetics.item.ModItems;
 import ivory.kontsthetics.item.custom.PrototypeItem;
 import net.fabricmc.api.ClientModInitializer;
@@ -21,8 +22,13 @@ public class KontstheticsClient implements ClientModInitializer {
 
         AccessoriesRendererRegistry.registerRenderer(ModItems.PROTOTYPE, Suppliers.memoize(() -> PrototypeItem.getRenderer().get()));
 
-        ModelPredicateProviderRegistry.register(ModItems.PROTOTYPE, new Identifier("loaded"), (stack, world, entity, seed) ->
-        {if (PrototypeItem.CORE_LOADED.isEmpty(stack)) return 0.0F;
-            return PrototypeItem.CORE_LOADED.get(stack) ? 1.0F : 0.0F;});
+        ModelPredicateProviderRegistry.register(ModItems.PROTOTYPE, new Identifier("loaded"), (stack, world, entity, seed) -> {
+            if (PrototypeItem.CORE_LOADED.isEmpty(stack)) return 0.0F;
+            return PrototypeItem.CORE_LOADED.get(stack) ? 1.0F : 0.0F;
+        });
+
+        ChainedClientHandler.init();
+        ChainRenderer.init();
+        ChainedNetworkingClient.init();
     }
 }

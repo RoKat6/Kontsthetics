@@ -3,7 +3,10 @@
   "package": "ivory.kontsthetics.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "GlassBottleItemMixin"
+    "GlassBottleItemMixin",
+    "ClientPlayerEntityMixin",
+    "KeyBindingMixin",
+    "MouseMixin"
   ],
   "client": [
   ],

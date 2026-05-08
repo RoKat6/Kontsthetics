@@ -6,8 +6,9 @@ import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public class ModKeybinds {
-    public static KeyBinding PROTOTYPE_KEY = registerKeybind("key.kontsthetics.prototype", GLFW.GLFW_KEY_UNKNOWN, "category.kontsthetics");
 
+    public static KeyBinding PROTOTYPE_KEY =
+            registerKeybind("key.kontsthetics.prototype", GLFW.GLFW_KEY_R, "category.kontsthetics");
 
     public static KeyBinding registerKeybind(String name, int key, String category) {
         return KeyBindingHelper.registerKeyBinding(
@@ -16,6 +17,6 @@ public class ModKeybinds {
     }
 
     public static void init() {
-            PrototypeKey.init();
+        PrototypeKey.init();
     }
 }

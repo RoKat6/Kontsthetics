@@ -2,11 +2,13 @@ package ivory.kontsthetics;
 
 import ivory.kontsthetics.block.ModBlockEntities;
 import ivory.kontsthetics.block.ModBlocks;
+import ivory.kontsthetics.command.ChainedCommand;
 import ivory.kontsthetics.item.ModItemGroups;
 import ivory.kontsthetics.item.ModItems;
 import ivory.kontsthetics.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -53,6 +55,10 @@ public class Kontsthetics implements ModInitializer {
 
 			return ActionResult.PASS;
 
+		});
+
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+			ChainedCommand.register(dispatcher);
 		});
 
 
