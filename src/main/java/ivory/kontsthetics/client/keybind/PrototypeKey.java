@@ -11,14 +11,13 @@ import net.minecraft.text.Text;
 public class PrototypeKey {
 
     private static boolean wasHolding = false;
-    private static boolean chargingAnimPlaying = false;
 
     private static int charge = 0;
     private static final int MAX_CHARGE = 100;
 
-    private static int punchTimer = 0;
-    private static boolean playingPunch = false;
     private static boolean chargingStarted = false;
+    private static boolean punchActive = false;
+
     public static void init() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
@@ -32,7 +31,15 @@ public class PrototypeKey {
                 return;
             }
 
-            if (holding) {
+            // SHIFT ends punch
+            if (punchActive && client.options.sneakKey.isPressed()) {
+                ModAnimations.playUnPunch();
+                punchActive = false;
+                reset();
+            }
+
+            // Charging phase
+            if (holding && !punchActive) {
                 charge = Math.min(MAX_CHARGE, charge + 2);
 
                 if (!chargingStarted) {
@@ -43,26 +50,16 @@ public class PrototypeKey {
                 client.player.sendMessage(Text.literal("Charging " + charge + "%"), true);
             }
 
-            if (wasHolding && !holding) {
+            // Release logic
+            if (wasHolding && !holding && !punchActive) {
                 chargingStarted = false;
-                ModAnimations.stopAll();
 
                 if (charge >= MAX_CHARGE) {
                     ModAnimations.playPunch();
-                    playingPunch = true;
-
-                    punchTimer = 10;
-                }
-
-                reset();
-            }
-
-            if (playingPunch) {
-                punchTimer--;
-
-                if (punchTimer <= 0) {
-                    ModAnimations.playUnPunch();
-                    playingPunch = false;
+                    punchActive = true;
+                } else {
+                    ModAnimations.stopAll();
+                    reset();
                 }
             }
 
@@ -72,11 +69,11 @@ public class PrototypeKey {
 
     private static void reset() {
         charge = 0;
+        chargingStarted = false;
     }
 
     private static boolean isWearingPrototype(MinecraftClient client) {
-        if (client.player == null) return false;
-
+        assert client.player != null;
         AccessoriesCapability cap = AccessoriesCapability.get(client.player);
 
         return cap != null && cap.isEquipped(stack ->

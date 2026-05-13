@@ -2,6 +2,7 @@ package ivory.kontsthetics.client;
 
 import dev.kosmx.playerAnim.api.layered.AnimationStack;
 import dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer;
+import dev.kosmx.playerAnim.api.layered.modifier.SpeedModifier;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import net.minecraft.client.MinecraftClient;
@@ -27,9 +28,12 @@ public class ModAnimations {
 
         stack.removeLayer(LAYER);
 
-        KeyframeAnimationPlayer playerAnim = new KeyframeAnimationPlayer(animation);
+        KeyframeAnimationPlayer animPlayer = new KeyframeAnimationPlayer(animation);
 
-        stack.addAnimLayer(LAYER, playerAnim);
+        SpeedModifier speed = new SpeedModifier(2.5f);
+        speed.setAnim(animPlayer);
+
+        stack.addAnimLayer(LAYER, speed);
     }
 
     public static void playCharge() {
