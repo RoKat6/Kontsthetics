@@ -5,9 +5,11 @@
 	"name": "Konsthetics",
 	"description": "Content mod for Katsthetics; adds most if not all unique items.",
 	"authors": [
-		"RoKat6 (Lead)",
-		"IvoryMoth (Basically all the Coding)",
-		"WhoSayssus (Art)"
+		"RoKat6 (Director, Artist, Coder)",
+		"ItsNyx (Main Coder, Needs Sleep so bad oh my god)",
+		"WhoSayssus (Artist, Animator)",
+		"Nightmare (Animator)",
+		"IvoryMoth (Coder)"
 	],
 	"contact": {
 		"sources": "https://github.com/foxracoon/Kontsthetics"
