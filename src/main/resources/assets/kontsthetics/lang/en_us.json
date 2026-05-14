@@ -9,6 +9,11 @@
   "item.kontsthetics.incomplete_engineer_pickaxe_3": "Incomplete Pickaxe",
   "item.kontsthetics.apparatus": "Apparatus",
   "item.kontsthetics.command_core": "Command Core",
+  "item.kontsthetics.command_scrap": "Command Scrap",
+  "item.kontsthetics.engineer_alloy": "Engineer's Alloy",
+  "item.kontsthetics.border_remnant": "Bottled Border Remnant",
+
+  "item.kontsthetics.prototype": "The Prototype",
 
   "block.kontsthetics.broken_command_block":  "Broken Command Block"
 }

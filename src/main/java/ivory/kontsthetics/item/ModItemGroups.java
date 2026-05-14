@@ -21,6 +21,9 @@ public class ModItemGroups {
                     .icon(() -> new ItemStack(Blocks.COMMAND_BLOCK)).entries((displayContext, entries) -> {
                         entries.add(ModItems.APPARATUS);
                         entries.add(ModItems.COMMAND_CORE);
+                        entries.add(ModItems.COMMAND_SCRAP);
+                        entries.add(ModItems.ENGINEER_ALLOY);
+                        entries.add(ModItems.BORDER_REMNANT);
                         entries.add(ModItems.ENGINEER_PICKAXE);
                         entries.add(ModItems.ENGINEERS_MUSIC_DISC);
                         entries.add(ModBlocks.BROKEN_COMMAND_BLOCK);

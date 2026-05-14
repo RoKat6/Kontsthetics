@@ -24,7 +24,6 @@ public class ModItems {
             new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
     public static Item INCOMPLETE_ENGINEER_PICKAXE_3 = registerItem("incomplete_engineer_pickaxe_3",
             new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
-
     //endregion
 
 
@@ -43,8 +42,8 @@ public class ModItems {
 
     //region//Crafting Items
         public static final Item BORDER_REMNANT = registerItem("border_remnant", new Item(new FabricItemSettings().maxCount(16)));
-        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings()));
-        public static final Item ENGINEER_ALLOY = registerItem("command_fragment", new Item(new FabricItemSettings()));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings())..rarity(Rarity.UNCOMMON));
+        public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.RARE)));
     //endregion
 
     private static Item registerItem(String name, Item item) {
