@@ -1,9 +1,14 @@
 # Kontsthetics
 
 The content mod for the _Katsthetics_ minecraft server.
-Everything added is made purely for story purposes and slight game rebalances.
+Everything added is made purely for story purposes and slight gameplay changes.
 
+## Additions  
+- Ability to break open command blocks with "Engineer's Pickaxe".
+- New equippable item called "The Prototype" for 'banning' players. (Not finished)
+- Custom recipes for both The Engineer's Pickaxe and The Prototype. (Not implemented)
 
+## Credits
 Director - RoKat6  
 Coding - ItsNyx, RoKat6, IvoryMoth  
 Animation - WhoSayssus, Nightmare  
