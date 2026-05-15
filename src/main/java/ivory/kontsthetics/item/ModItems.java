@@ -42,7 +42,7 @@ public class ModItems {
 
     //region//Crafting Items
         public static final Item BORDER_REMNANT = registerItem("border_remnant", new Item(new FabricItemSettings().maxCount(16)));
-        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings())..rarity(Rarity.UNCOMMON));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
         public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.RARE)));
     //endregion
 
