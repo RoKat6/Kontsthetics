@@ -25,6 +25,7 @@ public class ModItemGroups {
                         entries.add(ModItems.ENGINEER_ALLOY);
                         entries.add(ModItems.BORDER_REMNANT);
                         entries.add(ModItems.ENGINEER_PICKAXE);
+                        entries.add(ModItems.PROTOTYPE);
                         entries.add(ModItems.ENGINEERS_MUSIC_DISC);
                         entries.add(ModBlocks.BROKEN_COMMAND_BLOCK);
                     }).build());
