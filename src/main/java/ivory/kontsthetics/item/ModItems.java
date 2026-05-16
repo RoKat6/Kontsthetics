@@ -1,5 +1,6 @@
 package ivory.kontsthetics.item;
 
+import ivory.kontsthetics.item.custom.CommandScrapItem;
 import ivory.kontsthetics.item.custom.EngineersPickaxeItem;
 import ivory.kontsthetics.Kontsthetics;
 import ivory.kontsthetics.item.custom.PrototypeItem;
@@ -41,8 +42,8 @@ public class ModItems {
             new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
 
     //region//Crafting Items
-        public static final Item BORDER_REMNANT = registerItem("border_remnant", new Item(new FabricItemSettings().maxCount(16)));
-        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+        public static final Item BOTTLED_BORDER_REMNANT = registerItem("bottled_border_remnant", new Item(new FabricItemSettings().maxCount(16)));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new CommandScrapItem(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
         public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.RARE)));
     //endregion
 

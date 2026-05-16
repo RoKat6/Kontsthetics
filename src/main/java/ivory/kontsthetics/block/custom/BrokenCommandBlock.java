@@ -1,6 +1,7 @@
 package ivory.kontsthetics.block.custom;
 
 import ivory.kontsthetics.item.ModItems;
+import ivory.kontsthetics.item.custom.CommandScrapItem;
 import ivory.kontsthetics.item.custom.EngineersPickaxeItem;
 import ivory.kontsthetics.sound.ModSounds;
 import net.minecraft.block.Block;
@@ -55,8 +56,10 @@ public class BrokenCommandBlock extends BlockWithEntity {
                 if (blockEntity.totalFragments > 0) {
                     blockEntity.totalFragments--;
 
-                    ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP, 1);
-                    player.dropItem(drop, false);
+                    ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP);
+                    CommandScrapItem.VARIANT.putIfAbsent(drop,
+                            Math.max(0, 3 - blockEntity.totalFragments));
+                    player.dropItem(drop, true);
 
                     blockEntity.markDirty();
                     return ActionResult.SUCCESS;

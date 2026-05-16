@@ -23,7 +23,7 @@ public class ModItemGroups {
                         entries.add(ModItems.COMMAND_CORE);
                         entries.add(ModItems.COMMAND_SCRAP);
                         entries.add(ModItems.ENGINEER_ALLOY);
-                        entries.add(ModItems.BORDER_REMNANT);
+                        entries.add(ModItems.BOTTLED_BORDER_REMNANT);
                         entries.add(ModItems.ENGINEER_PICKAXE);
                         entries.add(ModItems.PROTOTYPE);
                         entries.add(ModItems.ENGINEERS_MUSIC_DISC);

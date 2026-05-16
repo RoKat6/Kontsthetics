@@ -6,6 +6,7 @@ import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.client.keybind.ModKeybinds;
 import ivory.kontsthetics.client.renderer.ChainRenderer;
 import ivory.kontsthetics.item.ModItems;
+import ivory.kontsthetics.item.custom.CommandScrapItem;
 import ivory.kontsthetics.item.custom.PrototypeItem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -26,6 +27,22 @@ public class KontstheticsClient implements ClientModInitializer {
             if (PrototypeItem.CORE_LOADED.isEmpty(stack)) return 0.0F;
             return PrototypeItem.CORE_LOADED.get(stack) ? 1.0F : 0.0F;
         });
+
+        ModelPredicateProviderRegistry.register(
+                ModItems.COMMAND_SCRAP,
+                new Identifier("variant"),
+                (stack, world, entity, seed) -> {
+                    if (!stack.hasNbt()) return 0f;
+
+                    return switch (stack.getNbt().getInt("variant")) {
+                        case 1 -> 0.01f;
+                        case 2 -> 0.33f;
+                        case 3 -> 0.66f;
+                        case 4 -> 0.98f;
+                        default -> 0f;
+                    };
+                }
+        );
 
         ChainedClientHandler.init();
         ChainRenderer.init();

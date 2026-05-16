@@ -23,6 +23,9 @@
 		],
 		"client": [
 			"ivory.kontsthetics.client.KontstheticsClient"
+		],
+		"fabric-datagen": [
+			"ivory.kontsthetics.datagen.KonstheticsDataGeneratorEntrypoint"
 		]
 	},
 	"mixins": [

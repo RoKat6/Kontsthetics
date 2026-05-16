@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kontsthetics:item/command_scrap/command_scrap_0"
+  }
+}

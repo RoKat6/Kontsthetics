@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "kontsthetics:item/command_scrap/command_scrap_0"
+  },
+  "overrides": [
+    {
+      "predicate": { "variant": 0.98 },
+      "model": "kontsthetics:item/command_scrap/command_scrap_0"
+    },
+    {
+      "predicate": { "variant": 0.66 },
+      "model": "kontsthetics:item/command_scrap/command_scrap_3"
+    },
+    {
+      "predicate": { "variant": 0.33 },
+      "model": "kontsthetics:item/command_scrap/command_scrap_2"
+    },
+    {
+      "predicate": { "variant": 0.01 },
+      "model": "kontsthetics:item/command_scrap/command_scrap_1"
+    }
+  ]
+}

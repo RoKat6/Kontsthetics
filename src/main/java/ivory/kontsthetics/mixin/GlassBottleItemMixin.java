@@ -29,7 +29,7 @@ public abstract class GlassBottleItemMixin {
 
             if (distance <= 1.5) {
 
-                ItemStack result = new ItemStack(ModItems.COMMAND_CORE);
+                ItemStack result = new ItemStack(ModItems.BOTTLED_BORDER_REMNANT);
 
                 if (!user.getAbilities().creativeMode) {
                     stack.decrement(1);
