@@ -41,8 +41,8 @@ dependencies {
 
 	modImplementation "dev.kosmx.player-anim:player-animation-lib-fabric:1.0.2-rc1+1.20"
 
-	modImplementation(include(files("./libs/kitty_lib-${project.kittylib_version}-1.20.1.jar")))
-	modImplementation(include(files("./libs/ModernModelFormat-1.1.0.jar")))
+	modImplementation files("./libs/kitty_lib-${project.kittylib_version}-1.20.1.jar")
+	modImplementation files("./libs/ModernModelFormat-1.1.0.jar")
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
