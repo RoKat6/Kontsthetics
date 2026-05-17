@@ -4,7 +4,7 @@ import io.wispforest.accessories.api.AccessoryItem;
 import io.wispforest.accessories.api.DropRule;
 import io.wispforest.accessories.api.client.AccessoryRenderer;
 import io.wispforest.accessories.api.slot.SlotReference;
-import ivory.kontsthetics.client.renderer.accessories.PrototypeAccessoryRenderer;
+import ivory.kontsthetics.accessory.client.PrototypeAccessoryRenderer;
 import ivory.kontsthetics.item.ModItems;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

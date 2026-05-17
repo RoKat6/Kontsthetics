@@ -1,4 +1,4 @@
-package ivory.kontsthetics.mixin;
+package ivory.kontsthetics.mixin.client;
 
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;

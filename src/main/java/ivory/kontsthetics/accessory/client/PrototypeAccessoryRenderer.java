@@ -1,4 +1,4 @@
-package ivory.kontsthetics.client.renderer.accessories;
+package ivory.kontsthetics.accessory.client;
 
 import io.wispforest.accessories.api.client.SimpleAccessoryRenderer;
 import io.wispforest.accessories.api.slot.SlotReference;

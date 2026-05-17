@@ -56,10 +56,7 @@ public class BrokenCommandBlock extends BlockWithEntity {
                 if (blockEntity.totalFragments > 0) {
                     blockEntity.totalFragments--;
 
-                    ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP);
-                    CommandScrapItem.VARIANT.putIfAbsent(drop,
-                            Math.max(0, 3 - blockEntity.totalFragments));
-                    player.dropItem(drop, true);
+                    dropFragment(world, pos, blockEntity);
 
                     blockEntity.markDirty();
                     return ActionResult.SUCCESS;
@@ -69,6 +66,13 @@ public class BrokenCommandBlock extends BlockWithEntity {
         }
 
         return ActionResult.PASS;
+    }
+
+    private static void dropFragment(World world, BlockPos pos, BrokenCommandBlockBE blockEntity){
+        ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP);
+        CommandScrapItem.VARIANT.putIfAbsent(drop, Math.max(0, 3 - blockEntity.totalFragments));
+
+        dropStack(world, pos, drop);
     }
 
     @Override
