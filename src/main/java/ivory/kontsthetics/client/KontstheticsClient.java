@@ -5,6 +5,7 @@ import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
 import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.client.keybind.ModKeybinds;
 import ivory.kontsthetics.client.renderer.ChainRenderer;
+import ivory.kontsthetics.client.renderer.KontstheticsModels;
 import ivory.kontsthetics.item.ModItems;
 import ivory.kontsthetics.item.custom.CommandScrapItem;
 import ivory.kontsthetics.item.custom.PrototypeItem;
@@ -42,6 +43,10 @@ public class KontstheticsClient implements ClientModInitializer {
                         default -> 0f;
                     };
                 }
+        );
+
+        KontstheticsModels.registerDefault3DItem(
+                ModItems.PROTOTYPE
         );
 
         ChainedClientHandler.init();

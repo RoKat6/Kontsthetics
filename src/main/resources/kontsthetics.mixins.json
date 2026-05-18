@@ -9,6 +9,9 @@
     "client.MouseMixin"
   ],
   "client": [
+    "client.ItemRendererMixin",
+    "client.ModelLoaderMixin",
+    "client.accessor.ItemRendererAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
