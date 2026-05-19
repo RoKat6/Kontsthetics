@@ -4,6 +4,7 @@
 		"charge": {
 			"loop": "hold_on_last_frame",
 			"animation_length": 6,
+			"override_previous_animation": true,
 			"bones": {
 				"head": {
 					"rotation": {
@@ -286,6 +287,7 @@
 		"punch": {
 			"loop": "hold_on_last_frame",
 			"animation_length": 2,
+			"override_previous_animation": true,
 			"bones": {
 				"head": {
 					"rotation": {
@@ -741,6 +743,7 @@
 		},
 		"unpunch": {
 			"animation_length": 3,
+			"override_previous_animation": true,
 			"bones": {
 				"head": {
 					"rotation": {
@@ -929,6 +932,7 @@
 		},
 		"chained": {
 			"animation_length": 0.125,
+			"override_previous_animation": true,
 			"bones": {
 				"waist": {
 					"rotation": {
