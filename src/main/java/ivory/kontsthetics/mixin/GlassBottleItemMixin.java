@@ -1,6 +1,8 @@
 package ivory.kontsthetics.mixin;
 
+import ivory.kontsthetics.enchantment.KontstheticsEnchantments;
 import ivory.kontsthetics.item.ModItems;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.GlassBottleItem;
 import net.minecraft.item.ItemStack;
@@ -23,21 +25,25 @@ public abstract class GlassBottleItemMixin {
         ItemStack stack = user.getStackInHand(hand);
 
         if (!world.isClient) {
+
             WorldBorder border = world.getWorldBorder();
 
             double distance = border.getDistanceInsideBorder(user.getX(), user.getZ());
 
             if (distance <= 1.5) {
+                boolean hasContaining = EnchantmentHelper.getLevel(KontstheticsEnchantments.CONTAINING, stack) > 0;
 
-                ItemStack result = new ItemStack(ModItems.BOTTLED_BORDER_REMNANT);
+                if (hasContaining){
+                    ItemStack result = new ItemStack(ModItems.BOTTLED_BORDER_REMNANT);
 
-                if (!user.getAbilities().creativeMode) {
-                    stack.decrement(1);
+                    if (!user.getAbilities().creativeMode) {
+                        stack.decrement(1);
+                    }
+
+                    user.giveItemStack(result);
+
+                    cir.setReturnValue(TypedActionResult.success(stack));
                 }
-
-                user.giveItemStack(result);
-
-                cir.setReturnValue(TypedActionResult.success(stack));
             }
         }
     }

@@ -3,6 +3,7 @@ package ivory.kontsthetics;
 import ivory.kontsthetics.block.ModBlockEntities;
 import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.command.ChainedCommand;
+import ivory.kontsthetics.enchantment.KontstheticsEnchantments;
 import ivory.kontsthetics.item.ModItemGroups;
 import ivory.kontsthetics.item.ModItems;
 import ivory.kontsthetics.sound.ModSounds;
@@ -34,6 +35,8 @@ public class Kontsthetics implements ModInitializer {
 
 
 		ModItemGroups.registerItemGroups();
+		KontstheticsEnchantments.init();
+
 
 		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
 
