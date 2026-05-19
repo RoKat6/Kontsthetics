@@ -7,8 +7,8 @@ import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.ItemModelGenerator;
 import net.minecraft.data.client.Models;
 
-public class KonstheticsModelProvider extends FabricModelProvider {
-    public KonstheticsModelProvider(FabricDataOutput output) {
+public class KontstheticsModelProvider extends FabricModelProvider {
+    public KontstheticsModelProvider(FabricDataOutput output) {
         super(output);
     }
 

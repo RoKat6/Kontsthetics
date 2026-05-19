@@ -6,8 +6,8 @@ import net.minecraft.data.server.recipe.RecipeJsonProvider;
 
 import java.util.function.Consumer;
 
-public class KonstheticsRecipeProvider extends FabricRecipeProvider {
-    public KonstheticsRecipeProvider(FabricDataOutput output) {
+public class KontstheticsRecipeProvider extends FabricRecipeProvider {
+    public KontstheticsRecipeProvider(FabricDataOutput output) {
         super(output);
     }
 
