@@ -19,8 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GlassBottleItemMixin {
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    private void onUse(World world, PlayerEntity user, Hand hand,
-                       CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
+    private void onUse(World world, PlayerEntity user, Hand hand, CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
 
         ItemStack stack = user.getStackInHand(hand);
 
@@ -33,16 +32,17 @@ public abstract class GlassBottleItemMixin {
             if (distance <= 1.5) {
                 boolean hasContaining = EnchantmentHelper.getLevel(KontstheticsEnchantments.CONTAINING, stack) > 0;
 
-                if (hasContaining){
-                    ItemStack result = new ItemStack(ModItems.BOTTLED_BORDER_REMNANT);
+                if (hasContaining) {
 
-                    if (!user.getAbilities().creativeMode) {
-                        stack.decrement(1);
+                    ItemStack result = new ItemStack(ModItems.BOTTLED_BORDER_REMNANT, stack.getCount());
+
+                    if (stack.hasNbt()) {
+                        result.setNbt(stack.getNbt().copy());
                     }
 
-                    user.giveItemStack(result);
+                    user.setStackInHand(hand, result);
 
-                    cir.setReturnValue(TypedActionResult.success(stack));
+                    cir.setReturnValue(TypedActionResult.success(result));
                 }
             }
         }

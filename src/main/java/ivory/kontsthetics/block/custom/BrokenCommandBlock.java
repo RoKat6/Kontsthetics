@@ -28,7 +28,7 @@ public class BrokenCommandBlock extends BlockWithEntity {
 
     public BrokenCommandBlock(Settings settings) {
         super(settings);
-        this.setDefaultState(this.stateManager.getDefaultState().with(USABLE, false));
+        this.setDefaultState(this.stateManager.getDefaultState().with(USABLE, true));
     }
 
     @Override
@@ -41,14 +41,14 @@ public class BrokenCommandBlock extends BlockWithEntity {
         ItemStack stack = player.getStackInHand(hand);
 
         if (!world.isClient) {
-            if (!state.get(USABLE)) {
+            if (state.get(USABLE)) {
 
                 player.getInventory().insertStack(new ItemStack(ModItems.COMMAND_CORE));
                 world.playSound(null, pos, SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1.0F, 1.0F);
-                world.setBlockState(pos, state.with(USABLE, true));
+                world.setBlockState(pos, state.with(USABLE, false));
                 return ActionResult.SUCCESS;
             }
-            if(state.get(USABLE)){
+            if(!state.get(USABLE)){
                 BlockEntity be = world.getBlockEntity(pos);
                 if (!(be instanceof BrokenCommandBlockBE blockEntity)) return ActionResult.PASS;
                 if(!(stack.getItem() instanceof EngineersPickaxeItem)) return ActionResult.PASS;

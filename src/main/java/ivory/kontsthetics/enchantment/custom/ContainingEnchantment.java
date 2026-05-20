@@ -1,5 +1,6 @@
 package ivory.kontsthetics.enchantment.custom;
 
+import ivory.kontsthetics.item.ModItems;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentTarget;
 import net.minecraft.entity.EquipmentSlot;
@@ -23,7 +24,7 @@ public class ContainingEnchantment extends Enchantment {
 
     @Override
     public boolean isAcceptableItem(ItemStack stack) {
-        return stack.isOf(Items.GLASS_BOTTLE);
+        return stack.isOf(Items.GLASS_BOTTLE) || stack.isOf(ModItems.BOTTLED_BORDER_REMNANT);
     }
 
     @Override

@@ -1,6 +1,6 @@
 {
   "variants": {
-  "usable=false": { "model": "kontsthetics:block/broken_command_block"},
-    "usable=true": { "model": "kontsthetics:block/broken_command_block_taken"}
+  "usable=true": { "model": "kontsthetics:block/broken_command_block"},
+    "usable=false": { "model": "kontsthetics:block/broken_command_block_taken"}
     }
   }
