@@ -2,6 +2,7 @@ package ivory.kontsthetics.client;
 
 import com.google.common.base.Suppliers;
 import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
+import ivory.kontsthetics.Kontsthetics;
 import ivory.kontsthetics.block.ModBlocks;
 import ivory.kontsthetics.client.keybind.ModKeybinds;
 import ivory.kontsthetics.client.renderer.ChainRenderer;
@@ -36,10 +37,9 @@ public class KontstheticsClient implements ClientModInitializer {
                     if (!stack.hasNbt()) return 0f;
 
                     return switch (stack.getNbt().getInt("variant")) {
-                        case 1 -> 0.01f;
-                        case 2 -> 0.33f;
-                        case 3 -> 0.66f;
-                        case 4 -> 0.98f;
+                        case 1 -> 0.1f;
+                        case 2 -> 0.2f;
+                        case 3 -> 0.3f;
                         default -> 0f;
                     };
                 }
