@@ -8,6 +8,7 @@ import ivory.kontsthetics.common.item.ModItemGroups;
 import ivory.kontsthetics.common.item.ModItems;
 import ivory.kontsthetics.common.network.AnimationStartC2SPacket;
 import ivory.kontsthetics.common.network.AnimationStopC2SPacket;
+import ivory.kontsthetics.common.particle.KontstheticsParticles;
 import ivory.kontsthetics.common.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
@@ -33,6 +34,7 @@ public class Kontsthetics implements ModInitializer {
 		ModBlocks.registerModBlocks();
 
 		ModSounds.registerSounds();
+		KontstheticsParticles.init();
 
 		ModBlockEntities.init();
 

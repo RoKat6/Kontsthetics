@@ -10,9 +10,11 @@ import ivory.kontsthetics.common.item.ModItems;
 import ivory.kontsthetics.common.item.custom.PrototypeItem;
 import ivory.kontsthetics.common.network.AnimationStartS2CPacket;
 import ivory.kontsthetics.common.network.AnimationStopS2CPacket;
+import ivory.kontsthetics.common.particle.KontstheticsParticles;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -23,6 +25,7 @@ public class KontstheticsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModKeybinds.init();
+        KontstheticsParticles.initClient(ParticleFactoryRegistry.getInstance());
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BROKEN_COMMAND_BLOCK, RenderLayer.getCutout());
 
