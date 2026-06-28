@@ -1,7 +1,8 @@
-package ivory.kontsthetics;
+package ivory.kontsthetics.common;
 
-import ivory.kontsthetics.common.network.AnimationStartS2CPacket;
-import ivory.kontsthetics.common.network.AnimationStopS2CPacket;
+import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.network.S2C.AnimationStartS2CPacket;
+import ivory.kontsthetics.common.network.S2C.AnimationStopS2CPacket;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;

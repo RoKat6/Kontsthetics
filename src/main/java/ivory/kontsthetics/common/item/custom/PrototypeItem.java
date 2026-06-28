@@ -27,6 +27,8 @@ public class PrototypeItem extends AccessoryItem {
     public static final NbtRecord<Boolean> CORE_LOADED = NbtRecord.of("loaded", Boolean.class);
     public static final NbtRecord<Integer> CHARGES = NbtRecord.of("charges", Integer.class);
 
+
+
     public PrototypeItem(Settings settings) {
         super(settings);
     }

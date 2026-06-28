@@ -26,6 +26,9 @@
 		],
 		"fabric-datagen": [
 			"ivory.kontsthetics.datagen.KonstheticsDataGeneratorEntrypoint"
+		],
+		"cardinal-components": [
+			"ivory.kontsthetics.common.components.KontstheticsComponents"
 		]
 	},
 	"mixins": [
@@ -39,7 +42,7 @@
 	},
 	"custom": {
 		"cardinal-components": [
-
+			"kontsthetics:chained"
 		]
 	}
 }

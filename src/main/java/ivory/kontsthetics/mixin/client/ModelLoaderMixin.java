@@ -1,6 +1,6 @@
 package ivory.kontsthetics.mixin.client;
 
-import ivory.kontsthetics.client.renderer.KontstheticsModels;
+import ivory.kontsthetics.client.renderer.Kontsthetics3dModels;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.render.model.ModelLoader;
 import net.minecraft.client.render.model.json.JsonUnbakedModel;
@@ -28,7 +28,7 @@ public abstract class ModelLoaderMixin {
     public void home_smp$addModels(BlockColors blockColors, Profiler profiler, Map<Identifier, JsonUnbakedModel> jsonUnbakedModels, Map<Identifier, List<ModelLoader.SourceTrackedData>> blockStates, CallbackInfo ci) {
         final Set<ModelIdentifier> alreadyAdded = new HashSet<>();
 
-        KontstheticsModels.MODEL_TRANSFORM_MAP.values().forEach(functions -> {
+        Kontsthetics3dModels.MODEL_TRANSFORM_MAP.values().forEach(functions -> {
             for (ModelTransformationMode mode : ModelTransformationMode.values()) {
                 ModelIdentifier modelId = functions.apply(mode);
 

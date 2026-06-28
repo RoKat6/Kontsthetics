@@ -1,6 +1,6 @@
 package ivory.kontsthetics.mixin.client;
 
-import ivory.kontsthetics.client.renderer.KontstheticsModels;
+import ivory.kontsthetics.client.renderer.Kontsthetics3dModels;
 import ivory.kontsthetics.mixin.client.accessor.ItemRendererAccessor;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.item.ItemRenderer;
@@ -22,7 +22,7 @@ public abstract class ItemRendererMixin {
     public BakedModel home_smp$renderItem(BakedModel value, ItemStack stack, ModelTransformationMode renderMode, boolean leftHanded, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
         Item item = stack.getItem();
 
-        Function<ModelTransformationMode, ModelIdentifier> function = KontstheticsModels.MODEL_TRANSFORM_MAP.getOrDefault(item, mode -> null);
+        Function<ModelTransformationMode, ModelIdentifier> function = Kontsthetics3dModels.MODEL_TRANSFORM_MAP.getOrDefault(item, mode -> null);
         ModelIdentifier modelIdentifier = function.apply(renderMode);
         if (modelIdentifier != null) {
             return ((ItemRendererAccessor) this).kontsthetics$getModels().getModelManager().getModel(modelIdentifier);

@@ -4,13 +4,12 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "GlassBottleItemMixin",
-    "client.ClientPlayerEntityMixin",
-    "client.KeyBindingMixin",
-    "client.MouseMixin"
+    "LivingEntityMixin"
   ],
   "client": [
     "client.ItemRendererMixin",
     "client.ModelLoaderMixin",
+    "client.MouseMixin",
     "client.accessor.ItemRendererAccessor"
   ],
   "injectors": {

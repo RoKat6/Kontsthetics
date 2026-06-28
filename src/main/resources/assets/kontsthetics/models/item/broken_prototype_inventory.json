@@ -1,0 +1,9 @@
+{
+  "parent": "kontsthetics:item/prototype/prototype_broken_empty",
+  "overrides": [
+    {
+      "predicate": { "loaded": 1.0 },
+      "model": "kontsthetics:item/prototype/prototype_broken_loaded"
+    }
+  ]
+}

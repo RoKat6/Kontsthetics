@@ -1,14 +1,8 @@
-package ivory.kontsthetics.common.network;
+package ivory.kontsthetics.common.network.S2C;
 
 import ivory.kontsthetics.Kontsthetics;
-import ivory.kontsthetics.client.KontstheticsClientAnimation;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
-import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.fabric.api.networking.v1.PacketType;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 

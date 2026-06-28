@@ -1,18 +1,21 @@
 package ivory.kontsthetics;
 
+import ivory.kontsthetics.common.KontstheticsServerAnimation;
 import ivory.kontsthetics.common.block.ModBlockEntities;
 import ivory.kontsthetics.common.block.ModBlocks;
-import ivory.kontsthetics.common.command.ChainedCommand;
 import ivory.kontsthetics.common.enchantment.KontstheticsEnchantments;
+import ivory.kontsthetics.common.event.ChainedDamageBlock;
+import ivory.kontsthetics.common.event.PrototypeKillChecker;
 import ivory.kontsthetics.common.item.ModItemGroups;
 import ivory.kontsthetics.common.item.ModItems;
-import ivory.kontsthetics.common.network.AnimationStartC2SPacket;
-import ivory.kontsthetics.common.network.AnimationStopC2SPacket;
+import ivory.kontsthetics.common.network.C2S.AnimationStartC2SPacket;
+import ivory.kontsthetics.common.network.C2S.AnimationStopC2SPacket;
+import ivory.kontsthetics.common.network.C2S.PrototypeLaunchC2SPacket;
 import ivory.kontsthetics.common.particle.KontstheticsParticles;
 import ivory.kontsthetics.common.sound.ModSounds;
+import ivory.kontsthetics.common.util.TickScheduler;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.BlockState;
@@ -37,10 +40,14 @@ public class Kontsthetics implements ModInitializer {
 		KontstheticsParticles.init();
 
 		ModBlockEntities.init();
+		TickScheduler.InternalScheduler.ensureInit();
 
 
 		ModItemGroups.registerItemGroups();
 		KontstheticsEnchantments.init();
+
+		PrototypeKillChecker.init();
+		ChainedDamageBlock.init();
 
 
 		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
@@ -65,10 +72,6 @@ public class Kontsthetics implements ModInitializer {
 
 		});
 
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-			ChainedCommand.register(dispatcher);
-		});
-
 		ServerPlayNetworking.registerGlobalReceiver(AnimationStartC2SPacket.TYPE, new AnimationStartC2SPacket(null));
 		ServerPlayNetworking.registerGlobalReceiver(
 				AnimationStopC2SPacket.TYPE,
@@ -76,6 +79,7 @@ public class Kontsthetics implements ModInitializer {
 					KontstheticsServerAnimation.stop(player);
 				}
 		);
+		ServerPlayNetworking.registerGlobalReceiver(PrototypeLaunchC2SPacket.TYPE, new PrototypeLaunchC2SPacket(0));
 
 
 		LOGGER.info("who up kating they sthetics");

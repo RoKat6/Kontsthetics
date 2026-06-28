@@ -1,96 +1,168 @@
 package ivory.kontsthetics.client.keybind;
 
-import io.wispforest.accessories.api.AccessoriesCapability;
-import ivory.kontsthetics.Kontsthetics;
-import ivory.kontsthetics.client.Animation;
-import ivory.kontsthetics.client.KontstheticsClientAnimation;
+import ivory.kontsthetics.client.ClientAnimation;
+import ivory.kontsthetics.common.accessory.AccessoryUtil;
+import ivory.kontsthetics.common.components.KontstheticsComponents;
+import ivory.kontsthetics.common.components.components.ChainedComponent;
 import ivory.kontsthetics.common.item.ModItems;
-import ivory.kontsthetics.common.item.custom.PrototypeItem;
+import ivory.kontsthetics.common.network.C2S.AnimationStartC2SPacket;
+import ivory.kontsthetics.common.network.C2S.PrototypeLaunchC2SPacket;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
-
-import java.util.UUID;
 
 public class PrototypeKey {
 
-    private static boolean wasHolding = false;
-    private static boolean wasWearing = false;
+    private static final int MAX_CHARGE = 100;
+    private static final int CHARGE_RATE = 2;
 
     private static int charge = 0;
-    private static final int MAX_CHARGE = 100;
 
-    private static boolean chargingStarted = false;
-    private static boolean punchActive = false;
+    private static boolean wasHolding = false;
+
+    private static LivingEntity lockedTarget = null;
+
+    private enum State {
+        IDLE,
+        CHARGING,
+        PUNCHING,
+        UNPUNCHING
+    }
+
+    private static State state = State.IDLE;
 
     public static void init() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) return;
-
-            boolean holding = ModKeybinds.PROTOTYPE_KEY.isPressed();
-            boolean wearing = isWearingPrototype(client);
-
-            // Only stop once when the prototype is removed
-            if (!wearing) {
-                if (wasWearing) {
-                    Animation.stop();
-                    reset();
-                    punchActive = false;
-                }
-
-                wasWearing = false;
-                wasHolding = holding;
-                return;
-            }
-
-            wasWearing = true;
-
-            // Sneak cancels punch
-            if (punchActive && client.options.sneakKey.isPressed()) {
-                Animation.play("unpunch");
-                punchActive = false;
-                reset();
-            }
-
-            // Charging
-            if (holding && !punchActive) {
-                charge = Math.min(MAX_CHARGE, charge + 2);
-
-                if (!chargingStarted) {
-                    Animation.play("charge");
-                    chargingStarted = true;
-                }
-
-                client.player.sendMessage(Text.literal("Charging " + charge + "%"), true);
-            }
-
-            // Released
-            if (wasHolding && !holding && !punchActive) {
-                if (charge >= MAX_CHARGE) {
-                    Animation.play("punch");
-                    punchActive = true;
-                } else if (chargingStarted) {
-                    Animation.stop();
-                }
-
-                reset();
-            }
-
-            wasHolding = holding;
-        });
+        ClientTickEvents.END_CLIENT_TICK.register(PrototypeKey::tick);
     }
 
-    private static void reset() {
+    private static void tick(MinecraftClient client) {
+        if (client.player == null) return;
+
+        if (!isWearingPrototype(client)) {
+            return;
+        }
+
+        boolean holding = ModKeybinds.PROTOTYPE_KEY.isPressed();
+
+        updateTarget(client);
+
+        switch (state) {
+
+            case IDLE -> {
+                if (hasValidTarget(client) && holding) {
+                    handleIdle(holding);
+                }
+            }
+
+            case CHARGING -> handleCharging(client, holding);
+
+            case PUNCHING -> handlePunching(client);
+
+            case UNPUNCHING -> handleUnpunch();
+        }
+
+        wasHolding = holding;
+    }
+
+    // ----------------------------
+    // TARGET
+    // ----------------------------
+
+    private static void updateTarget(MinecraftClient client) {
+        Entity hit = client.targetedEntity;
+
+        if (hit instanceof LivingEntity living) {
+            lockedTarget = living;
+        } else {
+            lockedTarget = null;
+        }
+    }
+
+    private static boolean hasValidTarget(MinecraftClient client) {
+        Entity hit = client.targetedEntity;
+
+        if (!(hit instanceof LivingEntity living)) return false;
+
+        ChainedComponent component = KontstheticsComponents.CHAINED.get(living);
+        return component.isChained();
+    }
+
+    // ----------------------------
+    // STATES
+    // ----------------------------
+
+    private static void handleIdle(boolean holding) {
+        if (!holding) return;
+
         charge = 0;
-        chargingStarted = false;
+        state = State.CHARGING;
+        ClientAnimation.play("charge");
     }
+
+    private static void handleCharging(MinecraftClient client, boolean holding) {
+
+        if (!holding) {
+            if (wasHolding && charge >= MAX_CHARGE) {
+                state = State.PUNCHING;
+                ClientAnimation.play("punch");
+
+                PacketByteBuf buf = PacketByteBufs.create();
+                buf.writeInt(lockedTarget.getId());
+
+                ClientPlayNetworking.send(PrototypeLaunchC2SPacket.ID, buf);
+            } else {
+                resetCharge();
+                ClientAnimation.stop();
+                state = State.IDLE;
+            }
+            return;
+        }
+
+        charge = Math.min(MAX_CHARGE, charge + CHARGE_RATE);
+
+        if (charge % 10 == 0) {
+            client.player.sendMessage(
+                    Text.literal("Charging: " + charge + "%"),
+                    true
+            );
+        }
+    }
+
+    private static void handlePunching(MinecraftClient client) {
+        boolean sneaking = client.options.sneakKey.isPressed();
+
+        if (sneaking) {
+            state = State.UNPUNCHING;
+            ClientAnimation.play("unpunch");
+        }
+    }
+
+    private static void handleUnpunch() {
+        resetCharge();
+        ClientAnimation.play("unpunch");
+        state = State.IDLE;
+    }
+
+    private static void resetCharge() {
+        charge = 0;
+    }
+
+    // ----------------------------
+    // EQUIPMENT
+    // ----------------------------
 
     private static boolean isWearingPrototype(MinecraftClient client) {
-        AccessoriesCapability cap = AccessoriesCapability.get(client.player);
-
-        return cap != null && cap.isEquipped(stack ->
-                stack.isOf(ModItems.PROTOTYPE)
-                        && Boolean.TRUE.equals(PrototypeItem.CORE_LOADED.get(stack))
+        return AccessoryUtil.accessoryEquipped(
+                client.player,
+                ModItems.PROTOTYPE.getDefaultStack())
+                || AccessoryUtil.accessoryEquipped(
+                client.player,
+                ModItems.BROKEN_PROTOTYPE.getDefaultStack()
         );
     }
 }

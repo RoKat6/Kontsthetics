@@ -23,6 +23,15 @@ public class WindWooshParticle extends FixedRotationParticle {
         this.scale = startScale;
     }
 
+    public void setNormal(double dx, double dy, double dz) {
+        float len = (float)Math.sqrt(dx*dx + dy*dy + dz*dz);
+        if (len == 0) return;
+
+        float nx = (float) (dx / len);
+        float ny = (float) (dy / len);
+        float nz = (float) (dz / len);
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -46,9 +55,13 @@ public class WindWooshParticle extends FixedRotationParticle {
             this.sprites = spriteSet;
         }
 
-        public Particle createParticle(DefaultParticleType particleType, ClientWorld world, double x, double y, double z,
-                                       double dx, double dy, double dz) {
-            return new WindWooshParticle(world, x, y, z, dx,dy, dz, sprites, 1f, 15f);
+        @Override
+        public Particle createParticle(DefaultParticleType type, ClientWorld world, double x, double y, double z, double dx, double dy, double dz) {
+
+            WindWooshParticle particle = new WindWooshParticle(world, x, y, z, dx, dy, dz, sprites, 1f, 15f);
+            particle.setNormal(dx, dy, dz);
+
+            return particle;
         }
     }
 }

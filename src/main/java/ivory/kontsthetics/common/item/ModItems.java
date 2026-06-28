@@ -1,5 +1,6 @@
 package ivory.kontsthetics.common.item;
 
+import ivory.kontsthetics.common.item.custom.BrokenPrototypeItem;
 import ivory.kontsthetics.common.item.custom.CommandScrapItem;
 import ivory.kontsthetics.common.item.custom.EngineersPickaxeItem;
 import ivory.kontsthetics.Kontsthetics;
@@ -34,6 +35,8 @@ public class ModItems {
 
     public static Item PROTOTYPE = registerItem("prototype",
             new PrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.EPIC)));
+    public static Item BROKEN_PROTOTYPE = registerItem("broken_prototype",
+            new BrokenPrototypeItem(new FabricItemSettings().maxCount(1)));
 
     public static Item ENGINEERS_MUSIC_DISC = registerItem("engineers_music_disc",
             new MusicDiscItem(7, ModSounds.ENGINEERS_DISC, new FabricItemSettings().maxCount(1).rarity(Rarity.RARE), 103));

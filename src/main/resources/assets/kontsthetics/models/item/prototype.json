@@ -1,9 +1,9 @@
 {
-  "parent": "kontsthetics:item/prototype/prototype_empty",
+  "parent": "kontsthetics:item/prototype_3d/prototype_empty_3d",
   "overrides": [
     {
       "predicate": { "loaded": 1.0 },
-      "model": "kontsthetics:item/prototype/prototype_loaded"
+      "model": "kontsthetics:item/prototype_3d/prototype_loaded_3d"
     }
   ]
 }

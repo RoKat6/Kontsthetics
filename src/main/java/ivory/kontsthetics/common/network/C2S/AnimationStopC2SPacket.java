@@ -1,4 +1,4 @@
-package ivory.kontsthetics.common.network;
+package ivory.kontsthetics.common.network.C2S;
 
 
 
@@ -9,12 +9,8 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 
 public record AnimationStopC2SPacket() implements FabricPacket {
-
-    public static final Identifier ID =
-            Kontsthetics.id("animation_stop");
-
-    public static final PacketType<AnimationStopC2SPacket> TYPE =
-            PacketType.create(ID, AnimationStopC2SPacket::fromBuf);
+    public static final Identifier ID = Kontsthetics.id("animation_stop");
+    public static final PacketType<AnimationStopC2SPacket> TYPE = PacketType.create(ID, AnimationStopC2SPacket::fromBuf);
 
     private static AnimationStopC2SPacket fromBuf(PacketByteBuf buf) {
         return new AnimationStopC2SPacket();
@@ -22,7 +18,7 @@ public record AnimationStopC2SPacket() implements FabricPacket {
 
     @Override
     public void write(PacketByteBuf buf) {
-        // nothing
+
     }
 
     @Override

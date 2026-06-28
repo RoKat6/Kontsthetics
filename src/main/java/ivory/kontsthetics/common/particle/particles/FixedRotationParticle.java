@@ -9,18 +9,36 @@ import net.minecraft.client.world.ClientWorld;
 
 public class FixedRotationParticle extends SpriteBillboardParticle {
 
-    protected FixedRotationParticle(ClientWorld world, double x, double y, double z,
+    private float nx = 0, ny = 1, nz = 0;
+
+    protected FixedRotationParticle(ClientWorld world,
+                                    double x, double y, double z,
                                     double velocityX, double velocityY, double velocityZ,
                                     SpriteProvider sprites) {
         super(world, x, y, z, velocityX, velocityY, velocityZ);
 
         this.setSprite(sprites);
+
         this.maxAge = 40;
-        this.gravityStrength = 0.0f;
+        this.gravityStrength = 0.0F;
 
         this.velocityX = 0;
         this.velocityY = 0;
         this.velocityZ = 0;
+    }
+
+    public void setNormal(double dx, double dy, double dz) {
+        float len = (float)Math.sqrt(dx*dx + dy*dy + dz*dz);
+        if (len == 0) return;
+
+        this.nx = (float)(dx / len);
+        this.ny = (float)(dy / len);
+        this.nz = (float)(dz / len);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
     }
 
     @Override
@@ -32,28 +50,82 @@ public class FixedRotationParticle extends SpriteBillboardParticle {
         float maxV = this.getMaxV();
 
         float size = this.getSize(tickDelta);
-        float x = (float)(this.x - camera.getPos().x);
-        float y = (float)(this.y - camera.getPos().y);
-        float z = (float)(this.z - camera.getPos().z);
+        float half = size * 0.5F;
 
-        float half = size * 0.5f;
+        float cx = (float)(this.x - camera.getPos().x);
+        float cy = (float)(this.y - camera.getPos().y);
+        float cz = (float)(this.z - camera.getPos().z);
 
-        float y1 = y - half;
-        float y2 = y + half;
-        float x1 = x - half;
-        float x2 = x + half;
+        float cos = (float)Math.cos(angle);
+        float sin = (float)Math.sin(angle);
+
+        float ux = 0, uy = 1, uz = 0;
+
+        float fx = nx, fy = ny, fz = nz;
+
+        float rx = fy * uz - fz * uy;
+        float ry = fz * ux - fx * uz;
+        float rz = fx * uy - fy * ux;
+
+        float rLen = (float)Math.sqrt(rx*rx + ry*ry + rz*rz);
+        if (rLen < 0.0001f) {
+            rx = 1; ry = 0; rz = 0;
+        } else {
+            rx /= rLen;
+            ry /= rLen;
+            rz /= rLen;
+        }
+
+        ux = ry * fz - rz * fy;
+        uy = rz * fx - rx * fz;
+        uz = rx * fy - ry * fx;
+
+        float rrx = rx * cos + ux * sin;
+        float rry = ry * cos + uy * sin;
+        float rrz = rz * cos + uz * sin;
+
+        float urx = ux * cos - rx * sin;
+        float ury = uy * cos - ry * sin;
+        float urz = uz * cos - rz * sin;
 
         int light = this.getBrightness(tickDelta);
 
-        vc.vertex(x1, y1, z).texture(minU, maxV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x1, y2, z).texture(minU, minV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x2, y2, z).texture(maxU, minV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x2, y1, z).texture(maxU, maxV).color(red, green, blue, alpha).light(light).next();
+        addVertex(vc, cx, cy, cz,
+                -rrx * half - urx * half,
+                -rry * half - ury * half,
+                -rrz * half - urz * half,
+                minU, maxV, light);
 
-        vc.vertex(x2, y1, z).texture(minU, maxV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x2, y2, z).texture(minU, minV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x1, y2, z).texture(maxU, minV).color(red, green, blue, alpha).light(light).next();
-        vc.vertex(x1, y1, z).texture(maxU, maxV).color(red, green, blue, alpha).light(light).next();
+        addVertex(vc, cx, cy, cz,
+                -rrx * half + urx * half,
+                -rry * half + ury * half,
+                -rrz * half + urz * half,
+                minU, minV, light);
+
+        addVertex(vc, cx, cy, cz,
+                rrx * half + urx * half,
+                rry * half + ury * half,
+                rrz * half + urz * half,
+                maxU, minV, light);
+
+        addVertex(vc, cx, cy, cz,
+                rrx * half - urx * half,
+                rry * half - ury * half,
+                rrz * half - urz * half,
+                maxU, maxV, light);
+    }
+
+    private void addVertex(VertexConsumer vc,
+                           float cx, float cy, float cz,
+                           float ox, float oy, float oz,
+                           float u, float v,
+                           int light) {
+
+        vc.vertex(cx + ox, cy + oy, cz + oz)
+                .texture(u, v)
+                .color(red, green, blue, alpha)
+                .light(light)
+                .next();
     }
 
     @Override
