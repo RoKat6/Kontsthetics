@@ -1,6 +1,6 @@
 package ivory.kontsthetics.datagen.provider;
 
-import ivory.kontsthetics.item.ModItems;
+import ivory.kontsthetics.common.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.BlockStateModelGenerator;

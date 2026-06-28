@@ -1,0 +1,59 @@
+package ivory.kontsthetics.common.item;
+
+import ivory.kontsthetics.common.item.custom.CommandScrapItem;
+import ivory.kontsthetics.common.item.custom.EngineersPickaxeItem;
+import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.item.custom.PrototypeItem;
+import ivory.kontsthetics.common.sound.ModSounds;
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.minecraft.item.*;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
+
+public class ModItems {
+
+    //region//Engineer's Pickaxe
+    public static Item ENGINEER_PICKAXE = registerItem("engineer_pickaxe",
+            new EngineersPickaxeItem(ToolMaterials.NETHERITE, 1,-2.5f,
+                    new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.RARE)));
+
+    public static Item INCOMPLETE_ENGINEER_PICKAXE_1 = registerItem("incomplete_engineer_pickaxe_1",
+            new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static Item INCOMPLETE_ENGINEER_PICKAXE_2 = registerItem("incomplete_engineer_pickaxe_2",
+            new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
+    public static Item INCOMPLETE_ENGINEER_PICKAXE_3 = registerItem("incomplete_engineer_pickaxe_3",
+            new Item(new FabricItemSettings().fireproof().maxCount(1).rarity(Rarity.UNCOMMON)));
+    //endregion
+
+
+
+    public static Item COMMAND_CORE = registerItem("command_core",
+            new Item (new FabricItemSettings().fireproof().rarity(Rarity.EPIC)));
+
+    public static Item PROTOTYPE = registerItem("prototype",
+            new PrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.EPIC)));
+
+    public static Item ENGINEERS_MUSIC_DISC = registerItem("engineers_music_disc",
+            new MusicDiscItem(7, ModSounds.ENGINEERS_DISC, new FabricItemSettings().maxCount(1).rarity(Rarity.RARE), 103));
+
+    public static Item APPARATUS = registerItem("apparatus",
+            new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+
+    //region//Crafting Items
+        public static final Item BOTTLED_BORDER_REMNANT = registerItem("bottled_border_remnant", new Item(new FabricItemSettings().maxCount(16)));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new CommandScrapItem(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+        public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.RARE)));
+    //endregion
+
+    private static Item registerItem(String name, Item item) {
+        return Registry.register(Registries.ITEM, new Identifier(Kontsthetics.MOD_ID, name), item);
+    }
+
+
+    public static void registerModItems() {
+        Kontsthetics.LOGGER.debug("Registering Mod Items for " + Kontsthetics.MOD_ID);
+    }
+
+}

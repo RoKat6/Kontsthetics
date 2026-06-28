@@ -1,7 +1,7 @@
 package ivory.kontsthetics.mixin;
 
-import ivory.kontsthetics.enchantment.KontstheticsEnchantments;
-import ivory.kontsthetics.item.ModItems;
+import ivory.kontsthetics.common.enchantment.KontstheticsEnchantments;
+import ivory.kontsthetics.common.item.ModItems;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.GlassBottleItem;

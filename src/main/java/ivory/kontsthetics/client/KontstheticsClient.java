@@ -2,16 +2,17 @@ package ivory.kontsthetics.client;
 
 import com.google.common.base.Suppliers;
 import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
-import ivory.kontsthetics.Kontsthetics;
-import ivory.kontsthetics.block.ModBlocks;
+import ivory.kontsthetics.common.block.ModBlocks;
 import ivory.kontsthetics.client.keybind.ModKeybinds;
 import ivory.kontsthetics.client.renderer.ChainRenderer;
 import ivory.kontsthetics.client.renderer.KontstheticsModels;
-import ivory.kontsthetics.item.ModItems;
-import ivory.kontsthetics.item.custom.CommandScrapItem;
-import ivory.kontsthetics.item.custom.PrototypeItem;
+import ivory.kontsthetics.common.item.ModItems;
+import ivory.kontsthetics.common.item.custom.PrototypeItem;
+import ivory.kontsthetics.common.network.AnimationStartS2CPacket;
+import ivory.kontsthetics.common.network.AnimationStopS2CPacket;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.util.Identifier;
@@ -52,5 +53,8 @@ public class KontstheticsClient implements ClientModInitializer {
         ChainedClientHandler.init();
         ChainRenderer.init();
         ChainedNetworkingClient.init();
+
+        ClientPlayNetworking.registerGlobalReceiver(AnimationStartS2CPacket.TYPE, new AnimationStartS2CPacket(null, null, 0));
+        ClientPlayNetworking.registerGlobalReceiver(AnimationStopS2CPacket.TYPE, new AnimationStopS2CPacket(null));
     }
 }

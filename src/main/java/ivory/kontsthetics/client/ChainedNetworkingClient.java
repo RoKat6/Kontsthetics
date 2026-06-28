@@ -1,6 +1,6 @@
 package ivory.kontsthetics.client;
 
-import ivory.kontsthetics.network.ModNetworking;
+import ivory.kontsthetics.common.network.ModNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 public class ChainedNetworkingClient {

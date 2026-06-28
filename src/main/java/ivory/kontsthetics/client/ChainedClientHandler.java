@@ -13,11 +13,11 @@ public class ChainedClientHandler {
             boolean chained = ChainedState.isChained(client.player.getUuid());
 
             if (chained && !wasChained) {
-                ModAnimations.playChained();
+                Animation.play("chained");
             }
 
             if (!chained && wasChained) {
-                ModAnimations.stopAll();
+                Animation.stop();
             }
 
             wasChained = chained;

@@ -1,12 +1,16 @@
 package ivory.kontsthetics.client.keybind;
 
 import io.wispforest.accessories.api.AccessoriesCapability;
-import ivory.kontsthetics.client.ModAnimations;
-import ivory.kontsthetics.item.ModItems;
-import ivory.kontsthetics.item.custom.PrototypeItem;
+import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.client.Animation;
+import ivory.kontsthetics.client.KontstheticsClientAnimation;
+import ivory.kontsthetics.common.item.ModItems;
+import ivory.kontsthetics.common.item.custom.PrototypeItem;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;
+
+import java.util.UUID;
 
 public class PrototypeKey {
 
@@ -26,14 +30,14 @@ public class PrototypeKey {
 
             if (!isWearingPrototype(client)) {
                 reset();
-                ModAnimations.stopAll();
+                Animation.stop();
                 wasHolding = holding;
                 return;
             }
 
             // SHIFT ends punch
             if (punchActive && client.options.sneakKey.isPressed()) {
-                ModAnimations.playUnPunch();
+                Animation.play("unpunch");
                 punchActive = false;
                 reset();
             }
@@ -43,7 +47,7 @@ public class PrototypeKey {
                 charge = Math.min(MAX_CHARGE, charge + 2);
 
                 if (!chargingStarted) {
-                    ModAnimations.playCharge();
+                    Animation.play("charge");
                     chargingStarted = true;
                 }
 
@@ -55,11 +59,12 @@ public class PrototypeKey {
                 chargingStarted = false;
 
                 if (charge >= MAX_CHARGE) {
-                    ModAnimations.playPunch();
+                    Animation.play("punch");
                     punchActive = true;
                 } else {
-                    ModAnimations.stopAll();
+                    Animation.stop();
                     reset();
+                    Kontsthetics.LOGGER.info("yo i stopped");
                 }
             }
 
