@@ -12,7 +12,7 @@ import net.minecraft.util.Identifier;
 
 public record AnimationStartC2SPacket(String animation) implements FabricPacket, ServerPlayNetworking.PlayPacketHandler<AnimationStartC2SPacket> {
 
-    public static final Identifier ID = Kontsthetics.id("animation_start_client");
+    public static final Identifier ID = Kontsthetics.id("animation_start");
     public static final PacketType<AnimationStartC2SPacket> TYPE = PacketType.create(ID, AnimationStartC2SPacket::fromBuf);
 
     private static AnimationStartC2SPacket fromBuf(PacketByteBuf buf) {

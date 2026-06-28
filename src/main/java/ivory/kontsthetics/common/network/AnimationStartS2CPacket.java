@@ -14,30 +14,13 @@ import net.minecraft.util.Identifier;
 
 import java.util.UUID;
 
-public record AnimationStartS2CPacket(UUID player, String animation, long startTick) implements FabricPacket, ClientPlayNetworking.PlayPacketHandler<AnimationStartS2CPacket> {
-    public static final Identifier ID = Kontsthetics.id("animation_start");
+public record AnimationStartS2CPacket(UUID player, String animation, long startTick) implements FabricPacket {
+    public static final Identifier ID = Kontsthetics.id("animation_start_client");
     public static final PacketType<AnimationStartS2CPacket> TYPE = PacketType.create(ID, AnimationStartS2CPacket::fromBuf);
 
 
     private static AnimationStartS2CPacket fromBuf(PacketByteBuf buf) {
         return new AnimationStartS2CPacket(buf.readUuid(), buf.readString(), buf.readLong());
-    }
-
-    @Override
-    public void receive(AnimationStartS2CPacket packet, ClientPlayerEntity player, PacketSender sender) {
-
-        MinecraftClient client = MinecraftClient.getInstance();
-
-        client.execute(() -> {
-            if (client.world == null) return;
-            AbstractClientPlayerEntity target = (AbstractClientPlayerEntity) client.world.getPlayerByUuid(packet.player());
-
-            if (target == null) return;
-
-            long elapsed = client.world.getTime() - packet.startTick();
-
-            KontstheticsClientAnimation.play(target, packet.animation(), (int) elapsed);
-        });
     }
 
     @Override

@@ -15,6 +15,7 @@ import java.util.UUID;
 public class PrototypeKey {
 
     private static boolean wasHolding = false;
+    private static boolean wasWearing = false;
 
     private static int charge = 0;
     private static final int MAX_CHARGE = 100;
@@ -27,22 +28,31 @@ public class PrototypeKey {
             if (client.player == null) return;
 
             boolean holding = ModKeybinds.PROTOTYPE_KEY.isPressed();
+            boolean wearing = isWearingPrototype(client);
 
-            if (!isWearingPrototype(client)) {
-                reset();
-                Animation.stop();
+            // Only stop once when the prototype is removed
+            if (!wearing) {
+                if (wasWearing) {
+                    Animation.stop();
+                    reset();
+                    punchActive = false;
+                }
+
+                wasWearing = false;
                 wasHolding = holding;
                 return;
             }
 
-            // SHIFT ends punch
+            wasWearing = true;
+
+            // Sneak cancels punch
             if (punchActive && client.options.sneakKey.isPressed()) {
                 Animation.play("unpunch");
                 punchActive = false;
                 reset();
             }
 
-            // Charging phase
+            // Charging
             if (holding && !punchActive) {
                 charge = Math.min(MAX_CHARGE, charge + 2);
 
@@ -54,18 +64,16 @@ public class PrototypeKey {
                 client.player.sendMessage(Text.literal("Charging " + charge + "%"), true);
             }
 
-            // Release logic
+            // Released
             if (wasHolding && !holding && !punchActive) {
-                chargingStarted = false;
-
                 if (charge >= MAX_CHARGE) {
                     Animation.play("punch");
                     punchActive = true;
-                } else {
+                } else if (chargingStarted) {
                     Animation.stop();
-                    reset();
-                    Kontsthetics.LOGGER.info("yo i stopped");
                 }
+
+                reset();
             }
 
             wasHolding = holding;
@@ -78,7 +86,6 @@ public class PrototypeKey {
     }
 
     private static boolean isWearingPrototype(MinecraftClient client) {
-        assert client.player != null;
         AccessoriesCapability cap = AccessoriesCapability.get(client.player);
 
         return cap != null && cap.isEquipped(stack ->

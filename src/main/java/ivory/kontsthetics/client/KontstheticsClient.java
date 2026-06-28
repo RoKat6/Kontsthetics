@@ -13,7 +13,9 @@ import ivory.kontsthetics.common.network.AnimationStopS2CPacket;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.util.Identifier;
 
@@ -54,7 +56,32 @@ public class KontstheticsClient implements ClientModInitializer {
         ChainRenderer.init();
         ChainedNetworkingClient.init();
 
-        ClientPlayNetworking.registerGlobalReceiver(AnimationStartS2CPacket.TYPE, new AnimationStartS2CPacket(null, null, 0));
-        ClientPlayNetworking.registerGlobalReceiver(AnimationStopS2CPacket.TYPE, new AnimationStopS2CPacket(null));
+        ClientPlayNetworking.registerGlobalReceiver(AnimationStartS2CPacket.TYPE, ((packet, player, sender) -> {
+            MinecraftClient client = MinecraftClient.getInstance();
+            client.execute(() -> {
+                if (client.world == null) return;
+                AbstractClientPlayerEntity target = (AbstractClientPlayerEntity) client.world.getPlayerByUuid(packet.player());
+
+                if (target == null) return;
+
+                long elapsed = client.world.getTime() - packet.startTick();
+
+                KontstheticsClientAnimation.play(target, packet.animation(), (int) elapsed);
+            });
+        }));
+        ClientPlayNetworking.registerGlobalReceiver(
+                AnimationStopS2CPacket.TYPE,
+                (packet, player, sender) -> {
+                    MinecraftClient client = MinecraftClient.getInstance();
+                    client.execute(() -> {
+                        if (client.world == null) return;
+
+                        var target = client.world.getPlayerByUuid(packet.player());
+                        if (!(target instanceof AbstractClientPlayerEntity p)) return;
+
+                        KontstheticsClientAnimation.stop(p);
+                    });
+                }
+        );
     }
 }
