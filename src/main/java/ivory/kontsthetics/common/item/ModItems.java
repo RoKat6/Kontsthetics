@@ -34,20 +34,20 @@ public class ModItems {
             new Item (new FabricItemSettings().fireproof().rarity(Rarity.EPIC)));
 
     public static Item PROTOTYPE = registerItem("prototype",
-            new PrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.EPIC)));
+            new PrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.RARE)));
     public static Item BROKEN_PROTOTYPE = registerItem("broken_prototype",
-            new BrokenPrototypeItem(new FabricItemSettings().maxCount(1)));
+            new BrokenPrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.RARE)));
 
     public static Item ENGINEERS_MUSIC_DISC = registerItem("engineers_music_disc",
             new MusicDiscItem(7, ModSounds.ENGINEERS_DISC, new FabricItemSettings().maxCount(1).rarity(Rarity.RARE), 103));
 
     public static Item APPARATUS = registerItem("apparatus",
-            new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
+            new Item(new FabricItemSettings()));
 
     //region//Crafting Items
-        public static final Item BOTTLED_BORDER_REMNANT = registerItem("bottled_border_remnant", new Item(new FabricItemSettings().maxCount(16)));
-        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new CommandScrapItem(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
-        public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.RARE)));
+        public static final Item BOTTLED_BORDER_REMNANT = registerItem("bottled_border_remnant", new Item(new FabricItemSettings().maxCount(16).rarity(Rarity.UNCOMMON)));
+        public static final Item COMMAND_SCRAP = registerItem("command_scrap", new CommandScrapItem(new FabricItemSettings()));
+        public static final Item ENGINEER_ALLOY = registerItem("engineer_alloy", new Item(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
     //endregion
 
     private static Item registerItem(String name, Item item) {
