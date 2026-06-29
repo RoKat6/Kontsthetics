@@ -15,3 +15,6 @@ Director - RoKat6
 Coding - ItsNyx, RoKat6, IvoryMoth  
 Animation - WhoSayssus, Nightmare  
 Texturing - WhoSayssus, RoKat6, 1nkCrow
+
+## im wings gaster!
+the royal scientist

@@ -12,12 +12,15 @@
   "item.kontsthetics.command_core": "Command Core",
   "item.kontsthetics.command_scrap": "Command Scrap",
   "item.kontsthetics.engineer_alloy": "Engineer's Alloy",
-  "item.kontsthetics.border_remnant": "Bottled Border Remnant",
+  "item.kontsthetics.bottled_border_remnant": "Bottled Border Remnant",
 
   "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
   "item.kontsthetics.prototype": "The Prototype",
 
+  "enchantment.kontsthetics.containing": "Containing",
 
+
+  "enchantment.kontsthetics.containing.desc": "Allows for bottling of more exotic materials.",
   "enchantment.ratsmischief.rat_curse.desc": "When health drops below 4 hearts, automatically transform into a Rat for easier escape. Lasts 10 seconds.",
   "enchantment.faithfulmace.wind_burst.desc": "Launches you in the air when hitting a mob with a Mace.",
   "enchantment.faithfulmace.breach.desc": "Ignore's a mob's armor value allowing you to do more damage with a Mace.",
