@@ -1,19 +1,20 @@
 {
   "itemgroup.kontsthetics": "Konsthetics",
-
+  "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
   "item.kontsthetics.engineers_music_disc": "Music Disc",
+  "block.kontsthetics.broken_command_block":  "Broken Command Block",
   "item.kontsthetics.engineers_music_disc.desc": "The Engineer - Log #163",
   "item.kontsthetics.incomplete_engineer_pickaxe_1": "Incomplete Pickaxe",
   "item.kontsthetics.incomplete_engineer_pickaxe_2": "Incomplete Pickaxe",
   "item.kontsthetics.incomplete_engineer_pickaxe_3": "Incomplete Pickaxe",
   "item.kontsthetics.apparatus": "Apparatus",
   "item.kontsthetics.command_core": "Command Core",
-  "item.kontsthetics.command_scrap": "Command Scrap",
-  "item.kontsthetics.engineer_alloy": "Engineer's Alloy",
-  "item.kontsthetics.border_remnant": "Bottled Border Remnant",
-
-  "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
-  "item.kontsthetics.prototype": "The Prototype",
-
-  "block.kontsthetics.broken_command_block":  "Broken Command Block"
+  "enchantment.ratsmischief.rat_curse.desc": "When health drops below 4 hearts, automatically transform into a Rat for easier escape. Lasts 10 seconds.",
+  "enchantment.faithfulmace.wind_burst.desc": "Launches you in the air when hitting a mob with a Mace.",
+  "enchantment.faithfulmace.breach.desc": "Ignore's a mob's armor value allowing you to do more damage with a Mace.",
+  "enchantment.faithfulmace.density.desc": "Deals more damage the farther you fall with a Mace.",
+  "death.attack.blood_scythe.item": "%1$s suffered bad blood whilst fighting %2$s using %3$s",
+  "death.attack.blood_scythe.item.player": "%1$s suffered bad blood whlist fighting %2$s using %3$s",
+  "death.attack.anchor.item": "%1$s got anchored by %2$s using %3$s",
+  "death.attack.anchor.item.player": "%1$s got anchored by %2$s using %3$s"
 }
