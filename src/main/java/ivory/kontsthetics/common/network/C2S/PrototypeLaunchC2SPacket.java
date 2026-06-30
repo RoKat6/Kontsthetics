@@ -30,6 +30,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.ItemScatterer;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -61,7 +62,7 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
 
         if (!(entity instanceof LivingEntity living)) return;
 
-        createExplosion(living, world);
+        createExplosion(player, living, world);
 
         dropInventory(living, world);
 
@@ -71,9 +72,10 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
 
     }
 
-    private static void createExplosion(LivingEntity living, World world) {
+    private static void createExplosion(PlayerEntity player, LivingEntity living, World world) {
         world.playSound(null, living.getBlockPos(), ModSounds.EXPLOSION_PROTOTYPE, SoundCategory.BLOCKS, 100f, 1f);
-
+        living.setInvulnerable(true);
+        player.setInvulnerable(true);
 
         Vec3d dir = living.getRotationVec(1.0f);
 
@@ -108,6 +110,7 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
         component.release();
         component.sync(living);
 
+
         List<PlayerEntity> players = PositionalRegionUtil.getEntitiesInRange(player.getWorld(), player.getPos(), 32, PlayerEntity.class);
 
         for (PlayerEntity p : players) {
@@ -138,7 +141,14 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
         living.velocityModified = true;
         living.fallDistance = 0.0f;
 
+        living.setInvulnerable(false);
+        player.setInvulnerable(false);
+
+        GameRules gameRules = world.getGameRules();
+
+        gameRules.get(GameRules.SHOW_DEATH_MESSAGES).set(false, world.getServer());
         TickScheduler.InternalScheduler.schedule(15, living::kill);
+        gameRules.get(GameRules.SHOW_DEATH_MESSAGES).set(true, world.getServer());
     }
 
     private static void dropInventory(LivingEntity living, World world) {
