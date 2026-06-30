@@ -3,7 +3,7 @@ package ivory.kontsthetics.common.item;
 import ivory.kontsthetics.common.item.custom.BrokenPrototypeItem;
 import ivory.kontsthetics.common.item.custom.CommandScrapItem;
 import ivory.kontsthetics.common.item.custom.EngineersPickaxeItem;
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.item.custom.PrototypeItem;
 import ivory.kontsthetics.common.sound.ModSounds;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;

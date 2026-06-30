@@ -6,9 +6,11 @@ import io.wispforest.accessories.api.client.AccessoryRenderer;
 import io.wispforest.accessories.api.slot.SlotReference;
 import ivory.kontsthetics.common.accessory.client.PrototypeAccessoryRenderer;
 import ivory.kontsthetics.common.item.ModItems;
+import ivory.kontsthetics.common.sound.ModSounds;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.StackReference;
@@ -18,6 +20,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.ClickType;
 
+import net.minecraft.world.World;
 import nico.kittylib.api.nbt.record.NbtRecord;
 
 import java.util.function.Supplier;
@@ -26,6 +29,7 @@ public class PrototypeItem extends AccessoryItem {
 
     public static final NbtRecord<Boolean> CORE_LOADED = NbtRecord.of("loaded", Boolean.class);
     public static final NbtRecord<Integer> CHARGES = NbtRecord.of("charges", Integer.class);
+    private static final int CHARGES_COUNT = 1;
 
 
 
@@ -47,24 +51,32 @@ public class PrototypeItem extends AccessoryItem {
         ItemStack cursor = cursorStackReference.get();
 
         if (!loaded && otherStack.isOf(commandCore.getItem())) {
-            CORE_LOADED.put(stack, true);
-            otherStack.decrement(1);
-            player.playSound(SoundEvents.BLOCK_LEVER_CLICK, SoundCategory.PLAYERS, 1, 1.2f);
-            return true;
+            return insertCommandCore(stack, otherStack, player);
         }
         if (loaded && cursor.isEmpty()) {
-            CORE_LOADED.put(stack, false);
-            cursorStackReference.set(commandCore);
-            player.playSound(SoundEvents.BLOCK_LEVER_CLICK, 1.0f, 0.8f);
-            return true;
+            return removeCommandCore(stack, player, cursorStackReference, commandCore);
         }
 
         return super.onClicked(stack, otherStack, slot, clickType, player, cursorStackReference);
     }
 
+    private static boolean removeCommandCore(ItemStack stack, PlayerEntity player, StackReference cursorStackReference, ItemStack commandCore) {
+        CORE_LOADED.put(stack, false);
+        cursorStackReference.set(commandCore);
+        player.playSound(ModSounds.REMOVE_COMMAND_CORE, 1f,1f);
+        return true;
+    }
+
+    private static boolean insertCommandCore(ItemStack stack, ItemStack otherStack, PlayerEntity player) {
+        CORE_LOADED.put(stack, true);
+        otherStack.decrement(1);
+        player.playSound(ModSounds.INSERT_COMMAND_CORE, 1f,1f);
+        return true;
+    }
+
     private void ensureNBT(ItemStack stack) {
         CORE_LOADED.putIfAbsent(stack, false);
-        CHARGES.putIfAbsent(stack, 2);
+        CHARGES.putIfAbsent(stack, CHARGES_COUNT);
     }
 
     @Override

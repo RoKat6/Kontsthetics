@@ -1,16 +1,17 @@
-package ivory.kontsthetics;
+package ivory.kontsthetics.common;
 
-import ivory.kontsthetics.common.KontstheticsServerAnimation;
 import ivory.kontsthetics.common.block.ModBlockEntities;
 import ivory.kontsthetics.common.block.ModBlocks;
 import ivory.kontsthetics.common.enchantment.KontstheticsEnchantments;
 import ivory.kontsthetics.common.event.ChainedDamageBlock;
+import ivory.kontsthetics.common.event.LootTableModifiers;
 import ivory.kontsthetics.common.event.PrototypeKillChecker;
 import ivory.kontsthetics.common.item.ModItemGroups;
 import ivory.kontsthetics.common.item.ModItems;
 import ivory.kontsthetics.common.network.C2S.AnimationStartC2SPacket;
 import ivory.kontsthetics.common.network.C2S.AnimationStopC2SPacket;
 import ivory.kontsthetics.common.network.C2S.PrototypeLaunchC2SPacket;
+import ivory.kontsthetics.common.network.C2S.PrototypeSoundStartC2S;
 import ivory.kontsthetics.common.particle.KontstheticsParticles;
 import ivory.kontsthetics.common.sound.ModSounds;
 import ivory.kontsthetics.common.util.TickScheduler;
@@ -49,6 +50,8 @@ public class Kontsthetics implements ModInitializer {
 		PrototypeKillChecker.init();
 		ChainedDamageBlock.init();
 
+		LootTableModifiers.register();
+
 
 		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
 
@@ -80,6 +83,7 @@ public class Kontsthetics implements ModInitializer {
 				}
 		);
 		ServerPlayNetworking.registerGlobalReceiver(PrototypeLaunchC2SPacket.TYPE, new PrototypeLaunchC2SPacket(0));
+		ServerPlayNetworking.registerGlobalReceiver(PrototypeSoundStartC2S.TYPE, new PrototypeSoundStartC2S(null, 0, 0));
 
 
 		LOGGER.info("who up kating they sthetics");

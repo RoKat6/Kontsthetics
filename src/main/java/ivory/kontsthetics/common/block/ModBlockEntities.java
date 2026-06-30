@@ -1,6 +1,6 @@
 package ivory.kontsthetics.common.block;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.block.custom.BrokenCommandBlock;
 import ivory.kontsthetics.common.block.custom.BrokenCommandBlockBE;
 import net.fabricmc.api.EnvType;

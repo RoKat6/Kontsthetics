@@ -7,6 +7,8 @@ import ivory.kontsthetics.common.components.components.ChainedComponent;
 import ivory.kontsthetics.common.item.ModItems;
 import ivory.kontsthetics.common.network.C2S.AnimationStartC2SPacket;
 import ivory.kontsthetics.common.network.C2S.PrototypeLaunchC2SPacket;
+import ivory.kontsthetics.common.network.C2S.PrototypeSoundStartC2S;
+import ivory.kontsthetics.common.sound.ModSounds;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
@@ -14,6 +16,8 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 
 public class PrototypeKey {
@@ -102,6 +106,19 @@ public class PrototypeKey {
         charge = 0;
         state = State.CHARGING;
         ClientAnimation.play("charge");
+
+        playSound(ModSounds.CHARGE_PROTOTYPE, 1f ,1f);
+    }
+
+    private static void playSound(SoundEvent soundEvent, float volume, float pitch) {
+
+
+        PacketByteBuf buf = PacketByteBufs.create();
+        buf.writeIdentifier(soundEvent.getId());
+        buf.writeFloat(volume);
+        buf.writeFloat(pitch);
+
+        ClientPlayNetworking.send(PrototypeSoundStartC2S.ID, buf);
     }
 
     private static void handleCharging(MinecraftClient client, boolean holding) {
@@ -135,10 +152,10 @@ public class PrototypeKey {
 
     private static void handlePunching(MinecraftClient client) {
         boolean sneaking = client.options.sneakKey.isPressed();
-
         if (sneaking) {
             state = State.UNPUNCHING;
             ClientAnimation.play("unpunch");
+            playSound(ModSounds.WINDDOWN_PROTOTYPE, 1f ,1f);
         }
     }
 
@@ -146,6 +163,7 @@ public class PrototypeKey {
         resetCharge();
         ClientAnimation.play("unpunch");
         state = State.IDLE;
+
     }
 
     private static void resetCharge() {

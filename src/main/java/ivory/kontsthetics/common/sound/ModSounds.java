@@ -1,6 +1,6 @@
 package ivory.kontsthetics.common.sound;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.SoundEvent;
@@ -11,6 +11,15 @@ public class ModSounds {
     public static final SoundEvent ENGINEERS_DISC = registerSoundEvent("engineers_disc");
 
     public static final SoundEvent COMMAND_BLOCK_BREAK = registerSoundEvent("command_block_break");
+
+    public static final SoundEvent REMOVE_COMMAND_CORE = registerSoundEvent("remove_command_core");
+    public static final SoundEvent INSERT_COMMAND_CORE = registerSoundEvent("insert_command_core");
+
+    public static final SoundEvent CHARGE_PROTOTYPE = registerSoundEvent("charge_prototype");
+    public static final SoundEvent EXPLOSION_PROTOTYPE = registerSoundEvent("explosion_prototype");
+    public static final SoundEvent WINDDOWN_PROTOTYPE = registerSoundEvent("winddown_prototype");
+
+    public static final SoundEvent CHAIN_PROTOTYPE = registerSoundEvent("chain_prototype");
 
 
 

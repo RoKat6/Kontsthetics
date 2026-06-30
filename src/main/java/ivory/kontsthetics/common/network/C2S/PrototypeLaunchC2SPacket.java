@@ -2,14 +2,16 @@ package ivory.kontsthetics.common.network.C2S;
 
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.slot.SlotEntryReference;
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.components.KontstheticsComponents;
 import ivory.kontsthetics.common.components.components.ChainedComponent;
 import ivory.kontsthetics.common.item.ModItems;
 import ivory.kontsthetics.common.item.custom.BrokenPrototypeItem;
 import ivory.kontsthetics.common.item.custom.PrototypeItem;
 import ivory.kontsthetics.common.particle.KontstheticsParticles;
-import ivory.kontsthetics.common.particle.particles.WindWooshParticle;
+import ivory.kontsthetics.common.sound.ModSounds;
+import ivory.kontsthetics.common.util.CameraShakeManager;
+import ivory.kontsthetics.common.util.PositionalRegionUtil;
 import ivory.kontsthetics.common.util.TickScheduler;
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
@@ -17,6 +19,7 @@ import net.fabricmc.fabric.api.networking.v1.PacketType;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
@@ -26,10 +29,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.ItemScatterer;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -72,6 +72,9 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
     }
 
     private static void createExplosion(LivingEntity living, World world) {
+        world.playSound(null, living.getBlockPos(), ModSounds.EXPLOSION_PROTOTYPE, SoundCategory.BLOCKS, 100f, 1f);
+
+
         Vec3d dir = living.getRotationVec(1.0f);
 
         dir = new Vec3d(dir.x, 0, dir.z);
@@ -104,6 +107,12 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
         ChainedComponent component = KontstheticsComponents.CHAINED.get(living);
         component.release();
         component.sync(living);
+
+        List<PlayerEntity> players = PositionalRegionUtil.getEntitiesInRange(player.getWorld(), player.getPos(), 32, PlayerEntity.class);
+
+        for (PlayerEntity p : players) {
+            CameraShakeManager.sendShakePacket((ServerPlayerEntity) p, 1F, 1);
+        }
 
         World world = player.getWorld();
 

@@ -1,6 +1,6 @@
 package ivory.kontsthetics.client;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.network.C2S.AnimationStartC2SPacket;
 import ivory.kontsthetics.common.network.C2S.AnimationStopC2SPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;

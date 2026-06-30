@@ -8,7 +8,6 @@
 		"RoKat6 (Director, Artist, Coder)",
 		"ItsNyx (Main Coder, Needs Sleep so bad oh my god)",
 		"WhoSayssus (Artist, Animator)",
-		"Nightmare (Animator)",
 		"IvoryMoth (Coder)"
 	],
 	"contact": {
@@ -19,7 +18,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"ivory.kontsthetics.Kontsthetics"
+          "ivory.kontsthetics.common.Kontsthetics"
 		],
 		"client": [
 			"ivory.kontsthetics.client.KontstheticsClient"

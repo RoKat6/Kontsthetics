@@ -7,6 +7,7 @@
     "LivingEntityMixin"
   ],
   "client": [
+    "client.CameraShakeMixin",
     "client.ItemRendererMixin",
     "client.ModelLoaderMixin",
     "client.MouseMixin",

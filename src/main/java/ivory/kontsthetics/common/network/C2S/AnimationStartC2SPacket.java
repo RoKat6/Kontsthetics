@@ -1,6 +1,6 @@
 package ivory.kontsthetics.common.network.C2S;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.KontstheticsServerAnimation;
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;

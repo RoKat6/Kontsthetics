@@ -1,6 +1,6 @@
 package ivory.kontsthetics.common.particle;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.particle.particles.WindWooshParticle;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

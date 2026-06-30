@@ -1,6 +1,6 @@
 package ivory.kontsthetics.common.enchantment;
 
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import ivory.kontsthetics.common.enchantment.custom.ContainingEnchantment;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.registry.Registries;

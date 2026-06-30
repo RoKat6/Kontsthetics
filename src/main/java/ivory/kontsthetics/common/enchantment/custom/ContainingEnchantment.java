@@ -29,7 +29,7 @@ public class ContainingEnchantment extends Enchantment {
 
     @Override
     public boolean isTreasure() {
-        return true;
+        return false;
     }
 
     @Override

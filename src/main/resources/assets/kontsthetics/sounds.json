@@ -12,5 +12,41 @@
       "stream": true
       }
     ]
+  },
+  "remove_command_core": {
+    "subtitle": "kontsthetics.remove_command_core",
+    "sounds": [
+      "kontsthetics:remove_command_core"
+    ]
+  },
+  "insert_command_core": {
+    "subtitle": "kontsthetics.insert_command_core",
+    "sounds": [
+      "kontsthetics:insert_command_core"
+    ]
+  },
+  "charge_prototype": {
+    "subtitle": "kontsthetics.charge_prototype",
+    "sounds": [
+      "kontsthetics:charge_prototype"
+    ]
+  },
+  "explosion_prototype": {
+    "subtitle": "kontsthetics.explosion_prototype",
+    "sounds": [
+      "kontsthetics:explosion_prototype"
+    ]
+  },
+  "winddown_prototype": {
+    "subtitle": "kontsthetics.winddown_prototype",
+    "sounds": [
+      "kontsthetics:winddown_prototype"
+    ]
+  },
+  "chain_prototype": {
+    "subtitle": "kontsthetics.chain_prototype",
+    "sounds": [
+      "kontsthetics:chain_prototype"
+    ]
   }
 }

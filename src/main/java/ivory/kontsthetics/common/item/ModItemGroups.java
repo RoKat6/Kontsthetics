@@ -1,7 +1,7 @@
 package ivory.kontsthetics.common.item;
 
 import ivory.kontsthetics.common.block.ModBlocks;
-import ivory.kontsthetics.Kontsthetics;
+import ivory.kontsthetics.common.Kontsthetics;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.ItemGroup;
