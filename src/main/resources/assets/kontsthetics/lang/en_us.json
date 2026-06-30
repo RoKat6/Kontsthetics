@@ -1,6 +1,9 @@
 {
   "itemgroup.kontsthetics": "Konsthetics",
 
+  "category.kontsthetics": "Konsthetics",
+  "key.kontsthetics.prototype": "Charge Weapon",
+
 
   "item.kontsthetics.engineers_music_disc": "Music Disc",
   "block.kontsthetics.broken_command_block":  "Broken Command Block",
