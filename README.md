@@ -12,9 +12,10 @@ Information on what will be implemented is written [on this document.](https://d
 
 ## Credits
 Director - RoKat6  
-Coding - ItsNyx, RoKat6, IvoryMoth  
-Animation - WhoSayssus, Nightmare  
-Texturing - WhoSayssus, RoKat6, 1nkCrow
+Coding - ItsNyx, RoKat6
+Animation - WhoSayssus
+Texturing - WhoSayssus, RoKat6, 1nkCrow   
+Sounds - Minihorsie, DJ_Sanigo
 
 ## im wings gaster!
 the royal scientist
