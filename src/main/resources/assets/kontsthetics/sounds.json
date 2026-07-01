@@ -25,6 +25,12 @@
       "kontsthetics:insert_command_core"
     ]
   },
+  "insert_command_core_broken": {
+    "subtitle": "kontsthetics.insert_command_core_broken",
+    "sounds": [
+      "kontsthetics:insert_command_core_broken"
+    ]
+  },
   "charge_prototype": {
     "subtitle": "kontsthetics.charge_prototype",
     "sounds": [

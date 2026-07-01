@@ -15,6 +15,8 @@ public class ModSounds {
     public static final SoundEvent REMOVE_COMMAND_CORE = registerSoundEvent("remove_command_core");
     public static final SoundEvent INSERT_COMMAND_CORE = registerSoundEvent("insert_command_core");
 
+    public static final SoundEvent INSERT_COMMAND_CORE_BROKEN = registerSoundEvent("insert_command_core_broken");
+
     public static final SoundEvent CHARGE_PROTOTYPE = registerSoundEvent("charge_prototype");
     public static final SoundEvent EXPLOSION_PROTOTYPE = registerSoundEvent("explosion_prototype");
     public static final SoundEvent WINDDOWN_PROTOTYPE = registerSoundEvent("winddown_prototype");

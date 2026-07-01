@@ -27,6 +27,7 @@
   "kontsthetics.command_block_scrape": "Command block getts chuffed to bits",
   "kontsthetics.border_bottle_fill": "Remnant fills",
   "kontsthetics.insert_command_core": "Prototype activates",
+  "kontsthetics.insert_command_core_broken": "Prototype fails to activate",
   "kontsthetics.remove_command_core": "Prototype deactivates",
   "kontsthetics.chain_prototype": "Something gets chained",
   "kontsthetics.charge_prototype": "Mechanism begins charging",

@@ -6,6 +6,7 @@ import io.wispforest.accessories.api.client.AccessoryRenderer;
 import io.wispforest.accessories.api.slot.SlotReference;
 import ivory.kontsthetics.common.accessory.client.PrototypeAccessoryRenderer;
 import ivory.kontsthetics.common.item.ModItems;
+import ivory.kontsthetics.common.sound.ModSounds;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.entity.Entity;
@@ -45,13 +46,13 @@ public class BrokenPrototypeItem extends AccessoryItem {
         if (!loaded && otherStack.isOf(commandCore.getItem())) {
             CORE_LOADED.put(stack, true);
             otherStack.decrement(1);
-            player.playSound(SoundEvents.BLOCK_LEVER_CLICK, SoundCategory.PLAYERS, 1, 1.2f);
+            player.playSound(ModSounds.INSERT_COMMAND_CORE_BROKEN, 1, 1f);
             return true;
         }
         if (loaded && cursor.isEmpty()) {
             CORE_LOADED.put(stack, false);
             cursorStackReference.set(commandCore);
-            player.playSound(SoundEvents.BLOCK_LEVER_CLICK, 1.0f, 0.8f);
+            player.playSound(ModSounds.REMOVE_COMMAND_CORE, 1.0f, 1f);
             return true;
         }
 
