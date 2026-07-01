@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "kontsthetics:command_scrap"
+    },
+    {
+      "item": "kontsthetics:command_scrap"
+    },
+    {
+      "item": "kontsthetics:command_scrap"
+    },
+    {
+      "item": "kontsthetics:command_scrap"
+    }
+  ],
+  "result": {
+    "item": "kontsthetics:engineer_alloy"
+  }
+}

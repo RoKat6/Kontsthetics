@@ -33,7 +33,8 @@ public class ModItems {
     public static Item COMMAND_CORE = registerItem("command_core",
             new Item (new FabricItemSettings().fireproof().rarity(Rarity.EPIC)));
 
-    public static Item INCOMPLETE_PROTOTYPE = registerItem("incomplete_prototype", new Item(new FabricItemSettings().maxCount(1).rarity(Rarity.RARE)));
+    public static Item INCOMPLETE_PROTOTYPE = registerItem("incomplete_prototype",
+            new Item(new FabricItemSettings().maxCount(1).rarity(Rarity.UNCOMMON)));
 
     public static Item PROTOTYPE = registerItem("prototype",
             new PrototypeItem(new FabricItemSettings().maxCount(1).rarity(Rarity.RARE)));

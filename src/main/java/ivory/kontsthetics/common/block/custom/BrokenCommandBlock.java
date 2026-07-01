@@ -72,6 +72,8 @@ public class BrokenCommandBlock extends BlockWithEntity {
         ItemStack drop = new ItemStack(ModItems.COMMAND_SCRAP);
         CommandScrapItem.VARIANT.putIfAbsent(drop, Math.max(0, 3 - blockEntity.totalFragments));
 
+        world.playSound(null, pos, ModSounds.COMMAND_BLOCK_SCRAPE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+
         dropStack(world, pos, drop);
     }
 

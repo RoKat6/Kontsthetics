@@ -2,10 +2,12 @@ package ivory.kontsthetics.mixin;
 
 import ivory.kontsthetics.common.enchantment.KontstheticsEnchantments;
 import ivory.kontsthetics.common.item.ModItems;
+import ivory.kontsthetics.common.sound.ModSounds;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.GlassBottleItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
@@ -41,6 +43,8 @@ public abstract class GlassBottleItemMixin {
                     }
 
                     user.setStackInHand(hand, result);
+
+                    world.playSound(null, user.getBlockPos(), ModSounds.BORDER_BOTTLE_FILL, SoundCategory.PLAYERS, 1.0F, 1.0F);
 
                     cir.setReturnValue(TypedActionResult.success(result));
                 }

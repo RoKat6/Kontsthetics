@@ -18,8 +18,20 @@
   "item.kontsthetics.bottled_border_remnant": "Bottled Border Remnant",
 
   "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
+  "item.kontsthetics.incomplete_prototype": "Incomplete Mechanism",
   "item.kontsthetics.prototype": "The Prototype",
   "item.kontsthetics.broken_prototype": "The Broken Prototype",
+
+
+  "kontsthetics.command_block_break": "Command block breaks",
+  "kontsthetics.command_block_scrape": "Command block getts chuffed to bits",
+  "kontsthetics.border_bottle_fill": "Remnant fills",
+  "kontsthetics.insert_command_core": "Prototype activates",
+  "kontsthetics.remove_command_core": "Prototype deactivates",
+  "kontsthetics.chain_prototype": "Something gets chained",
+  "kontsthetics.charge_prototype": "Mechanism begins charging",
+  "kontsthetics.explosion_prototype": "Mechanism releases",
+  "kontsthetics.winddown_prototype": "Mechanism powers off",
 
   "enchantment.kontsthetics.containing": "Containing",
 

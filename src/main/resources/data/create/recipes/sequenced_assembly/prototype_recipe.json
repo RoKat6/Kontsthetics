@@ -1,0 +1,110 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": {
+        "item": "create:brass_sheet"
+    },
+    "loops": 1,
+    "results": [
+        {
+            "item": "kontsthetics:prototype"
+        }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                },
+                {
+                    "item": "kontsthetics:engineer_alloy"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                },
+                {
+                    "item": "create:iron_sheet"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                },
+                {
+                    "item": "simpleradio:copper_wire"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                },
+                {
+                    "item": "minecraft:iron_block"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                },
+                {
+                    "item": "kontsthetics:bottled_border_remnant"
+                }
+            ],
+            "results": [
+                {
+                    "item": "kontsthetics:incomplete_prototype"
+                }
+            ]
+        }
+    ],
+    "transitionalItem": {
+        "item": "kontsthetics:incomplete_prototype"
+    }
+}

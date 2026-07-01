@@ -21,6 +21,10 @@ public class ModSounds {
 
     public static final SoundEvent CHAIN_PROTOTYPE = registerSoundEvent("chain_prototype");
 
+    public static final SoundEvent COMMAND_BLOCK_SCRAPE = registerSoundEvent("command_block_scrape");
+
+    public static final SoundEvent BORDER_BOTTLE_FILL = registerSoundEvent("border_bottle_fill");
+
 
 
     private static SoundEvent registerSoundEvent(String name) {

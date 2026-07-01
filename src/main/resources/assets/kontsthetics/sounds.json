@@ -48,5 +48,17 @@
     "sounds": [
       "kontsthetics:chain_prototype"
     ]
+  },
+  "command_block_scrape": {
+    "subtitle": "kontsthetics.command_block_scrape",
+    "sounds": [
+      "minecraft:item/axe/scrape1"
+    ]
+  },
+  "border_bottle_fill": {
+    "subtitle": "kontsthetics.border_bottle_fill",
+    "sounds": [
+      "minecraft:item/bottle/fill1"
+    ]
   }
 }
