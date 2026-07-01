@@ -10,7 +10,7 @@ import ivory.kontsthetics.common.item.custom.BrokenPrototypeItem;
 import ivory.kontsthetics.common.item.custom.PrototypeItem;
 import ivory.kontsthetics.common.particle.KontstheticsParticles;
 import ivory.kontsthetics.common.sound.ModSounds;
-import ivory.kontsthetics.common.util.CameraShakeManager;
+import ivory.kontsthetics.common.util.CameraManager;
 import ivory.kontsthetics.common.util.PositionalRegionUtil;
 import ivory.kontsthetics.common.util.TickScheduler;
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
@@ -62,6 +62,13 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
 
         if (!(entity instanceof LivingEntity living)) return;
 
+        List<PlayerEntity> players = PositionalRegionUtil.getEntitiesInRange(player.getWorld(), player.getPos(), 32, PlayerEntity.class);
+
+        for (PlayerEntity p : players) {
+            CameraManager.sendShakePacket((ServerPlayerEntity) p, 1F, 3);
+            CameraManager.sendCameraFlashPacket((ServerPlayerEntity) p, 2);
+        }
+
         createExplosion(player, living, world);
 
         dropInventory(living, world);
@@ -111,11 +118,7 @@ public record PrototypeLaunchC2SPacket(int entityId) implements FabricPacket, Se
         component.sync(living);
 
 
-        List<PlayerEntity> players = PositionalRegionUtil.getEntitiesInRange(player.getWorld(), player.getPos(), 32, PlayerEntity.class);
 
-        for (PlayerEntity p : players) {
-            CameraShakeManager.sendShakePacket((ServerPlayerEntity) p, 1F, 1);
-        }
 
         World world = player.getWorld();
 

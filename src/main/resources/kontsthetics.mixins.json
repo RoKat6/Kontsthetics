@@ -8,10 +8,12 @@
   ],
   "client": [
     "client.CameraShakeMixin",
+    "client.ChainRendererMixin",
     "client.ItemRendererMixin",
     "client.ModelLoaderMixin",
     "client.MouseMixin",
-    "client.accessor.ItemRendererAccessor"
+    "client.accessor.ItemRendererAccessor",
+    "client.accessor.LivingEntityRendererAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -28,5 +28,6 @@ public class KontstheticsModelProvider extends FabricModelProvider {
         itemGen.register(ModItems.INCOMPLETE_ENGINEER_PICKAXE_2, Models.HANDHELD);
         itemGen.register(ModItems.INCOMPLETE_ENGINEER_PICKAXE_3, Models.HANDHELD);
         itemGen.register(ModItems.ENGINEERS_MUSIC_DISC, Models.GENERATED);
+        itemGen.register(ModItems.INCOMPLETE_PROTOTYPE, Models.GENERATED);
     }
 }

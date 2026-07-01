@@ -1,6 +1,6 @@
 package ivory.kontsthetics.mixin.client;
 
-import ivory.kontsthetics.client.CameraShakeHandler;
+import ivory.kontsthetics.client.renderer.CameraShakeHandler;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.Camera;
 import net.minecraft.entity.Entity;

@@ -141,13 +141,6 @@ public class PrototypeKey {
         }
 
         charge = Math.min(MAX_CHARGE, charge + CHARGE_RATE);
-
-        if (charge % 10 == 0) {
-            client.player.sendMessage(
-                    Text.literal("Charging: " + charge + "%"),
-                    true
-            );
-        }
     }
 
     private static void handlePunching(MinecraftClient client) {

@@ -1,4 +1,4 @@
-package ivory.kontsthetics.client;
+package ivory.kontsthetics.client.renderer;
 
 public class CameraShakeHandler {
 
