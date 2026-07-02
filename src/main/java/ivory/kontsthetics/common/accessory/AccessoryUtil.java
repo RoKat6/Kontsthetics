@@ -11,9 +11,8 @@ public class AccessoryUtil {
     }
 
 
-    public static boolean accessoryEquipped(PlayerEntity player, ItemStack accessory){
-        AccessoriesCapability capability = get(player);
-
-        return capability.isEquipped(accessory.getItem());
+    public static boolean accessoryEquipped(PlayerEntity player, ItemStack accessory) {
+        AccessoriesCapability capability = AccessoriesCapability.get(player);
+        return capability != null && capability.isEquipped(accessory.getItem());
     }
 }
