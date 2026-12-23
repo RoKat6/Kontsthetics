@@ -82,7 +82,8 @@ public class Kontsthetics implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(PrototypeLaunchC2SPacket.TYPE, new PrototypeLaunchC2SPacket(0));
         ServerPlayNetworking.registerGlobalReceiver(PrototypeSoundStartC2S.TYPE, new PrototypeSoundStartC2S(null, 0, 0));
 
-        LOGGER.info("who up kating they sthetics");
+        LOGGER.info("who up konting they thetics");
+        LOGGER.info("hi nightmare its me rokat six :3");
     }
 
     public static Identifier id(String name) {
