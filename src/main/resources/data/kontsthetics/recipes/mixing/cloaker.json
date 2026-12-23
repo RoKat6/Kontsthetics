@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create:pulp"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "results": [
+    {
+      "item": "kontsthetics:cloaker",
+      "count": 1
+    }
+  ],
+  "heatRequirement": "heated"
+}

@@ -1,49 +1,54 @@
 {
-	"schemaVersion": 1,
-	"id": "kontsthetics",
-	"version": "${version}",
-	"name": "Konsthetics",
-	"description": "Content mod for Katsthetics; adds most if not all unique items.",
-	"authors": [
-		"RoKat6 (Director, Artist, Coder)",
-		"ItsNyx (Main Coder, Needs sleep so bad oh my god)",
-		"WhoSayssus (Artist, Animator)",
-		"1nkCrow (Artist)",
-		"Minihorsie (Sound Artist)",
-		"DJ_Sanigo (Sound Artist)"
-	],
-	"contact": {
-		"sources": "https://github.com/ItsNyx102/Kontsthetics#"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/kontsthetics/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-          "ivory.kontsthetics.common.Kontsthetics"
-		],
-		"client": [
-			"ivory.kontsthetics.client.KontstheticsClient"
-		],
-		"fabric-datagen": [
-			"ivory.kontsthetics.datagen.KonstheticsDataGeneratorEntrypoint"
-		],
-		"cardinal-components": [
-			"ivory.kontsthetics.common.components.KontstheticsComponents"
-		]
-	},
-	"mixins": [
-		"kontsthetics.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.18.4",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
-		"fabric-api": "*"
-	},
-	"custom": {
-		"cardinal-components": [
-			"kontsthetics:chained"
-		]
-	}
+  "schemaVersion": 1,
+  "id": "kontsthetics",
+  "version": "${version}",
+  "name": "Konsthetics",
+  "description": "Content mod for Katsthetics; adds most if not all unique items.",
+  "authors": [
+    "RoKat6 (Director, Artist, Coder)",
+    "ItsNyx (Main Coder, Needs sleep so bad oh my god)",
+    "WhoSayssus (Artist, Animator)",
+    "1nkCrow (Artist)",
+    "Minihorsie (Sound Artist)",
+    "DJ_Sanigo (Sound Artist)"
+  ],
+  "contact": {
+    "sources": "https://github.com/ItsNyx102/Kontsthetics#"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/kontsthetics/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ivory.kontsthetics.common.Kontsthetics"
+    ],
+    "client": [
+      "ivory.kontsthetics.client.KontstheticsClient"
+    ],
+    "fabric-datagen": [
+      "ivory.kontsthetics.datagen.KonstheticsDataGeneratorEntrypoint"
+    ],
+    "cardinal-components": [
+      "ivory.kontsthetics.common.components.KontstheticsComponents"
+    ]
+  },
+  "mixins": [
+    "kontsthetics.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": ">=0.92.13",
+    "create": ">=6.0.8.1",
+    "accessories": ">=1.0.0-beta.47",
+    "cardinal-components-base": ">=5.2.3",
+    "cardinal-components-entity": ">=5.2.3",
+    "player-animator": ">=1.0.2-rc1"
+  },
+  "custom": {
+    "cardinal-components": [
+      "kontsthetics:chained"
+    ]
+  }
 }

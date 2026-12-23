@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "create:brass_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "fluid": "kontsthetics:liquid_experience",
+      "amount": 8100
+    }
+  ],
+  "results": [
+    {
+      "item": "kontsthetics:ferrozite",
+      "count": 1
+    }
+  ],
+  "heatRequirement": "heated"
+}

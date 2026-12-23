@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "create:experience_nugget"
+    }
+  ],
+  "results": [
+    {
+      "fluid": "kontsthetics:liquid_experience",
+      "amount": 2430
+    }
+  ],
+  "processingTime": 100
+}

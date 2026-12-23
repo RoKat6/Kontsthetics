@@ -1,108 +1,124 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
-	id 'maven-publish'
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
 
 base {
-	archivesName = project.archives_base_name
+    archivesName = project.archives_base_name
 }
 
 fabricApi {
-	configureDataGeneration {
-		client = true
-	}
+    configureDataGeneration {
+        client = true
+    }
 }
 
-
 repositories {
-	maven {
-		name = "TerraformersMC"
-		url = "https://maven.terraformersmc.com/"
-	}
-	maven {
-		name = "Ladysnake Libs"
-		url = 'https://maven.ladysnake.org/releases'
-	}
-	maven {
-		name "KosmX's maven"
-		url 'https://maven.kosmx.dev/'
-	}
-	maven { url 'https://maven.wispforest.io/releases' }
-	maven { url 'https://maven.su5ed.dev/releases' }
-	maven { url 'https://maven.shedaniel.me/' }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "DevOSPortingLib"
+                url = uri("https://mvn.devos.one/releases/")
+            }
+        }
+        filter {
+            includeGroup("io.github.fabricators_of_create.Porting-Lib")
+        }
+    }
+
+    // Create
+    maven { url "https://mvn.devos.one/snapshots/" }
+    maven { url "https://maven.createmod.net/" }
+    maven { url "https://maven.tterrag.com/" }
+
+    // Create dependencies
+    maven { url "https://maven.jamieswhiteshirt.com/libs-release/" }
+    maven { url "https://raw.githubusercontent.com/Fuzss/modresources/main/maven" }
+    maven {
+        name = "JitPack"
+        url = uri("https://jitpack.io/")
+        content {
+            includeGroupAndSubgroups("com.github")
+        }
+    }
+
+    maven { url "https://maven.terraformersmc.com/releases" }
+    maven { url "https://maven.ladysnake.org/releases/" }
+    maven { url 'https://maven.wispforest.io/releases' }
+    maven { url "https://maven.kosmx.dev/" }
+    maven { url 'https://maven.su5ed.dev/releases' }
+    maven { url 'https://maven.shedaniel.me/' }
+    maven { url "https://maven.blamejared.com/" }
+    maven { url 'https://maven.fabricmc.net' }
+
+    mavenCentral()
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
+    // Accessories
+    modImplementation "io.wispforest:accessories-fabric:${project.accessories_version}"
 
-	modImplementation("io.wispforest:accessories-fabric:${project.accessories_version}")
-	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}"
-	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
+    // Cardinal Components API
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
 
-	modImplementation "dev.kosmx.player-anim:player-animation-lib-fabric:1.0.2-rc1+1.20"
+    // Player Animator
+    modImplementation "dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim_version}"
 
-	modImplementation files("./libs/kitty_lib-${project.kittylib_version}-1.20.1.jar")
-	modImplementation files("./libs/nightlib-0.1.2.jar")
+    // Our libraries
+    modImplementation files("./libs/kitty_lib-${project.kittylib_version}-1.20.1.jar")
+    modImplementation files("./libs/nightlib-0.1.2.jar")
+    modRuntimeOnly files("./libs/ModernModelFormat-1.3.0.jar")
 
-	modRuntimeOnly files("./libs/ModernModelFormat-1.3.0.jar")
+    // Create Fabric
+    modImplementation "com.simibubi.create:create-fabric:${project.create_fabric_version}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	
+    // Fabric API
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
-	inputs.property "version", project.version
+    inputs.property "version", project.version
 
-	filesMatching("fabric.mod.json") {
-		expand "version": inputs.properties.version
-	}
+    filesMatching("fabric.mod.json") {
+        expand "version": inputs.properties.version
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 17
+    options.release = 17
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
-	withSourcesJar()
-
-
-	sourceCompatibility = JavaVersion.VERSION_17
-	targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 jar {
-	inputs.property "archivesName", project.base.archivesName
+    inputs.property "archivesName", project.base.archivesName
 
-	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}"}
-	}
+    from("LICENSE") {
+        rename {
+            "${it}_${inputs.properties.archivesName}"
+        }
+    }
 }
 
-// configure the maven publication
 publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			artifactId = project.archives_base_name
-			from components.java
-		}
-	}
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = project.archives_base_name
+            from components.java
+        }
+    }
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
+    repositories {}
 }

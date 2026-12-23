@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "kontsthetics:block/exhauster"
+    },
+    "active=true": {
+      "model": "kontsthetics:block/exhauster_active"
+    }
+  }
+}
