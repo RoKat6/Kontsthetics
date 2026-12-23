@@ -13,11 +13,12 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 
 public class ModBlocks {
-    public static final Block BROKEN_COMMAND_BLOCK = registerBlock("broken_command_block", new BrokenCommandBlock(FabricBlockSettings.copyOf(Blocks.NETHERITE_BLOCK).nonOpaque()));
+    public static final Block BROKEN_COMMAND_BLOCK = registerBlock("broken_command_block", new BrokenCommandBlock(FabricBlockSettings.copyOf(Blocks.NETHERITE_BLOCK).nonOpaque()), new FabricItemSettings().rarity(Rarity.EPIC));
 
-    public static final Block EXHAUSTER = registerBlock("exhauster", new ExhausterBlock(FabricBlockSettings.copyOf(Blocks.IRON_BLOCK).strength(3.5F).requiresTool()), new FabricItemSettings().maxCount(1));
+    public static final Block EXHAUSTER = registerBlock("exhauster", new ExhausterBlock(FabricBlockSettings.copyOf(Blocks.IRON_BLOCK).strength(3.5F).requiresTool()), new FabricItemSettings().rarity(Rarity.RARE));
     public static final Block LIQUID_EXPERIENCE_BLOCK = Registry.register(Registries.BLOCK, Kontsthetics.id("liquid_experience"), new LiquidExperienceBlock(ModFluids.LIQUID_EXPERIENCE_STILL, FabricBlockSettings.copyOf(Blocks.WATER).noCollision().strength(100.0F).dropsNothing()));
 
     private static Block registerBlock(String name, Block block) {

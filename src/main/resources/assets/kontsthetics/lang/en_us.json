@@ -7,6 +7,9 @@
 
   "item.kontsthetics.engineers_music_disc": "Music Disc",
   "block.kontsthetics.broken_command_block":  "Broken Command Block",
+  "block.kontsthetics.exhauster": "Exhauster",
+  "block.kontsthetics.liquid_experience": "Liquid Experience",
+  "item.kontsthetics.gauntlet_stand": "Gauntlet Stand",
   "item.kontsthetics.engineers_music_disc.desc": "The Engineer - Log #163",
   "item.kontsthetics.incomplete_engineer_pickaxe_1": "Incomplete Pickaxe",
   "item.kontsthetics.incomplete_engineer_pickaxe_2": "Incomplete Pickaxe",
@@ -15,12 +18,18 @@
   "item.kontsthetics.command_core": "Command Core",
   "item.kontsthetics.command_scrap": "Command Scrap",
   "item.kontsthetics.engineer_alloy": "Engineer's Alloy",
+  "item.kontsthetics.ferrozite": "Ferrozite",
   "item.kontsthetics.bottled_border_remnant": "Bottled Border Remnant",
+  "item.kontsthetics.splash_milk": "Splash Milk Bottle",
+  "item.kontsthetics.liquid_experience_bucket": "Bucket o' Liquid Experience",
 
   "item.kontsthetics.engineer_pickaxe": "Engineer's Pickaxe",
   "item.kontsthetics.incomplete_prototype": "Incomplete Mechanism",
   "item.kontsthetics.prototype": "The Prototype",
   "item.kontsthetics.broken_prototype": "The Broken Prototype",
+  "item.kontsthetics.displacer": "Displacer",
+  "item.kontsthetics.soultomb": "Soultomb",
+  "item.kontsthetics.cloaker": "Cloaker",
 
 
   "kontsthetics.command_block_break": "Command block breaks",
@@ -35,7 +44,7 @@
   "kontsthetics.winddown_prototype": "Mechanism powers off",
 
   "enchantment.kontsthetics.containing": "Containing",
-
+  "effect.kontsthetics.cloaker": "Cloaking",
 
   "enchantment.kontsthetics.containing.desc": "Allows for bottling of more exotic materials.",
   "enchantment.ratsmischief.rat_curse.desc": "When health drops below 4 hearts, automatically transform into a Rat for easier escape. Lasts 10 seconds.",

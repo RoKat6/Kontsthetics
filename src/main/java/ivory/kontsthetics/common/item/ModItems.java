@@ -40,7 +40,7 @@ public class ModItems {
     public static final Item FERROZITE = registerItem("ferrozite", new FerroziteItem(new FabricItemSettings().rarity(Rarity.UNCOMMON)));
     //endregion
 
-    public static final Item LIQUID_EXPERIENCE_BUCKET = registerItem("liquid_experience_bucket", new LiquidExperienceBucketItem(ModFluids.LIQUID_EXPERIENCE_STILL, new FabricItemSettings().maxCount(1)));
+    public static final Item LIQUID_EXPERIENCE_BUCKET = registerItem("liquid_experience_bucket", new LiquidExperienceBucketItem(ModFluids.LIQUID_EXPERIENCE_STILL, new FabricItemSettings().maxCount(1).rarity(Rarity.UNCOMMON)));
     public static final Item GAUNTLET_STAND = registerItem("gauntlet_stand", new GauntletStandItem(new FabricItemSettings().maxCount(16)));
     public static final Item DISPLACER = registerItem("displacer", new DisplacerItem(new FabricItemSettings().maxCount(1)));
     public static final Item SOULTOMB = registerItem("soultomb", new SoultombItem(new FabricItemSettings().maxCount(1)));
